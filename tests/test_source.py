@@ -315,5 +315,39 @@ class NewKindsPollTest(unittest.TestCase):
         self.assertEqual(source.seen_count, 5)
 
 
+class DistantQuakePollTest(unittest.TestCase):
+    def test_vxse53は遠地だけがquakeになり国内は対象外として既読になる(self):
+        eqvol_url = "https://www.data.jma.go.jp/developer/xml/feed/eqvol.xml"
+        distant_url = "https://www.data.jma.go.jp/developer/xml/data/20261130123300_0_VXSE53_010000.xml"
+        domestic_url = "https://www.data.jma.go.jp/developer/xml/data/20261119064400_0_VXSE53_010000.xml"
+        bodies = {
+            distant_url: "jma-xml-vxse53-distant-quake-1.xml",
+            domestic_url: "jma-xml-vxse53-quake.xml",
+        }
+
+        def fetch(url: str) -> str:
+            if url == eqvol_url:
+                return fixture_text("jma-xml-eqvol-feed.xml")
+            name = bodies.get(url)
+            if name is None:
+                raise ValueError(f"unexpected fetch: {url}")
+            return fixture_text(name)
+
+        source = JmaXmlSource(fetch_text=fetch)
+        result = source.poll_feed(eqvol_url)
+        # 📌 VXSE53 は国内・遠地とも分類の対象 (本文を取得する)
+        self.assertEqual(result.fetched_entries, 2)
+        self.assertEqual(len(result.failures), 0)
+        # 🌍 下書きになるのは遠地の1件だけ (国内は P2P / DMDSS 経路の担当)
+        self.assertEqual(len(result.drafts), 1)
+        d = result.drafts[0]
+        self.assertEqual(d.kind, "quake")
+        self.assertEqual(d.key, "551:2026/11/30 12:08:00|@51.6,177.0")
+        self.assertEqual(d.telegram_id, "20261130121430")
+        self.assertTrue(d.foreign)
+        # 📌 国内電文は「意図的な対象外」として既読になる (再取得しない)
+        self.assertEqual(source.seen_count, 2)
+
+
 if __name__ == "__main__":
     unittest.main()

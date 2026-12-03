@@ -1,5 +1,21 @@
 # 変更履歴
 
+## 0.2.3 (2026-12-03)
+
+- 種別 `quake` (遠地地震に関する情報) を追加 (Node 版と同一
+  の変更。判断記録は Node 版 DESIGN.md §3.13): VXSE53 を
+  候補 (`distant-quake`) として分類し、Head 標題が
+  「遠地地震に関する情報」の電文だけを aegis_lib_foreign の
+  `QuakeDraft` へ変換する。公開 API に
+  `parse_distant_quake_telegram` / `parse_decimal_coordinate` /
+  `tsunami_kind_from_comment` と型 `QuakeDraft` / `QuakeEvent`
+  を追加
+- 依存に aegis-lib-foreign (>=0.1.0、地震の形・津波の語彙)
+  と aegis-lib-wolfx (>=0.1.0、P2P 時刻表記) を追加
+- 実フィクスチャ3件とフィードフィクスチャ1件を追加し、
+  テストは 80件 → 87件 (契約テストは Node 版出力との
+  完全一致。`feltText` の表現差は比較から除く)
+
 ## 0.2.2 (2026-12-03)
 
 - イベントキーの衝突対策 (Node 版と同一の変更。判断記録は

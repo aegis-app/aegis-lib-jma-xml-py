@@ -1,0 +1,23 @@
+{
+ "kind": "quake",
+ "key": "551:2026/11/30 12:08:00|@51.6,177.0",
+ "telegramId": "20261130121430",
+ "time": "2026/11/30 12:33:00",
+ "announcedTime": "2026/11/30 12:33:00",
+ "originTime": "2026/11/30 12:08:00",
+ "hypocenter": "アリューシャン列島ラット諸島",
+ "magnitude": 7.5,
+ "depthKm": null,
+ "maxScale": -1,
+ "tsunamiKind": "Checking",
+ "tsunamiText": "震源の近傍で津波発生の可能性があります。\n日本への津波の有無については現在調査中です。\nＰＴＷＣでは３０日１２時１５分に津波情報を発表しています。",
+ "foreign": true,
+ "issueType": "Foreign",
+ "issueCorrect": "発表",
+ "lat": 51.6,
+ "lon": 177,
+ "topPoint": null,
+ "topPointIsArea": false,
+ "prefScales": [],
+ "points": []
+}

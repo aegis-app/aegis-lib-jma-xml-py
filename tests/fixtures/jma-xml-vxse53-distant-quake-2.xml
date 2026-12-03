@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/">
+<Control>
+<Title>震源・震度に関する情報</Title>
+<DateTime>2026-11-30T03:54:35Z</DateTime>
+<Status>通常</Status>
+<EditorialOffice>気象庁本庁</EditorialOffice>
+<PublishingOffice>気象庁</PublishingOffice>
+</Control>
+<Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+<Title>遠地地震に関する情報</Title>
+<ReportDateTime>2026-11-30T12:54:00+09:00</ReportDateTime>
+<TargetDateTime>2026-11-30T12:54:00+09:00</TargetDateTime>
+<EventID>20261130121430</EventID>
+<InfoType>発表</InfoType>
+<Serial>2</Serial>
+<InfoKind>地震情報</InfoKind>
+<InfoKindVersion>1.0_1</InfoKindVersion>
+<Headline>
+<Text>３０日１２時０８分ころ、海外で規模の大きな地震がありました。</Text>
+</Headline>
+</Head>
+<Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/seismology1/" xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/">
+<Earthquake>
+<OriginTime>2026-11-30T12:08:00+09:00</OriginTime>
+<ArrivalTime>2026-11-30T12:08:00+09:00</ArrivalTime>
+<Hypocenter>
+<Area>
+<Name>アリューシャン列島</Name>
+<Code type="震央地名">940</Code>
+<jmx_eb:Coordinate description="北緯５１．６度　東経１７７．０度　深さ不明" >+51.6+177.0/</jmx_eb:Coordinate>
+<DetailedName>アリューシャン列島ラット諸島</DetailedName>
+<DetailedCode type="詳細震央地名">1006</DetailedCode>
+</Area>
+<Source>ＰＴＷＣ</Source>
+</Hypocenter>
+<jmx_eb:Magnitude type="M" description="Ｍ７．５">7.5</jmx_eb:Magnitude>
+</Earthquake>
+<Comments>
+<ForecastComment codeType="固定付加文">
+<Text>この地震により、日本の沿岸では若干の海面変動があるかもしれませんが、被害の心配はありません。
+震源の近傍で津波発生の可能性があります。</Text>
+<Code>0212 0226</Code>
+</ForecastComment>
+<FreeFormComment>ＰＴＷＣでは３０日１２時１５分に津波情報を発表しています。</FreeFormComment>
+</Comments>
+</Body>
+</Report>

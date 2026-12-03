@@ -5,12 +5,17 @@ to_dict() は Node 版と同一の camelCase 辞書を返す。封筒
 (A2sEventBase 相当の id / source / sources / received_at /
 updated_at) はハブのストアが割り当てるため下書きには含まれず、
 Event クラス側にだけある。
+📌 v0.2.3 で追加した遠地地震 (quake) の形は aegis_lib_foreign が
+正のため、本モジュールでは定義せず QuakeDraft をそのまま使う
+(aegis_lib_dmdss と同じ作法)。
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 from typing import Literal
+
+from aegis_lib_foreign import QuakeDraft, QuakeEvent
 
 VolcanoCategory = Literal[
     "噴火速報", "噴火警報・予報", "降灰予報", "解説情報", "観測報", "推定噴煙流向報", "その他"
@@ -777,11 +782,23 @@ class OutlookEvent(OutlookDraft, _EnvelopeFields):
         return _with_envelope(super().to_dict(), self)
 
 
+# ------------------------------------------
+# 🌍 遠地地震に関する情報 (気象庁防災情報XML VXSE53 のうち
+# Head/Title が「遠地地震に関する情報」のもの)
+# ------------------------------------------
+# 📌 専用コードは無く、国内の震源・震度に関する情報と VXSE53 を
+# 共用する。国内地震は P2P / DMDSS 経路が担うため、本経路では
+# 遠地電文だけを quake の下書き (aegis_lib_foreign の QuakeDraft)
+# へ変換する。同一視キーは他経路と同じ "551:<発生時刻>|@<緯度
+# 1桁>,<経度1桁>" (判断記録 3.13)
+
+
 # 📦 本経路がイベント型ドメインとして出す下書きの判別共用体
 # (Node 版 JmaXmlDraft 相当)。完全集合型の sediment / warning は
 # poll 結果の別フィールドで返るため含まない
 JmaXmlDraft = (
-    FloodDraft
+    QuakeDraft
+    | FloodDraft
     | TornadoDraft
     | RecordRainDraft
     | LinearRainDraft

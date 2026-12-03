@@ -6,12 +6,14 @@ Node 版 `aegis-lib-jma-xml` の移植で、外部の開発者が自分の
 提供する (二言語方針は `../SPLIT-PLAN.md` 参照)。
 
 対象は Atom フィード (随時 / 地震火山 / 定時 / その他) 経由の
-13種別:
+14種別:
 warning (VPWW53) / flood (VXKO50〜89) / sediment (VXWW50) /
 tornado (VPHW50・51) / record-rain (VPOA50) / linear-rain・
 weather-info (VPZJ50・VPCJ50・VPFJ50 と早期天候情報。定常の
 気象解説情報は意図的に対象外) / volcano (VFVO**) /
-quake-advisory (VYSE50・51・52・60) / marine-warning
+quake-advisory (VYSE50・51・52・60) / quake (遠地地震に
+関する情報。VXSE53 のうち Head 標題で判別するもの。国内の
+VXSE53 は対象外) / marine-warning
 (VPZU54・VPZU53・VPCU51。VPZU52 は対象外) / marine-forecast
 (VPCY51) / forecast (VPFD51・VPFG50・VPFW50) / outlook
 (VPFD60・VPFD61・VPFW60・VPAW51・VPZK50・VPCK50・VPZK70・
@@ -33,10 +35,13 @@ VPCK70)。海上系はその他フィード、予報系は定時フィードに
 - 警報共通表 (`tables`): 官署コード表 (全58官署)・警報
   コード表・重要度
 - 型 (`types`): 13種別の dataclass。属性は snake_case、
-  `to_dict()` が Node 版と同一の camelCase 辞書を返す
+  `to_dict()` が Node 版と同一の camelCase 辞書を返す。
+  quake の形は aegis_lib_foreign が正のため定義せず、同
+  パッケージの `QuakeDraft` をそのまま使う (v0.2.3)
 
-依存: `aegis-lib-core` (Python 版。汎用 XML パーサ・取得)、
-Python 標準ライブラリのみ (Python 3.11+)
+依存: `aegis-lib-core` (Python 版。汎用 XML パーサ・取得) /
+`aegis-lib-foreign` (地震の形・津波の語彙) / `aegis-lib-wolfx`
+(P2P 時刻表記)、Python 標準ライブラリ (Python 3.11+)
 
 📌 Node 版との表現差 (再現しないもの):
 - 警報の初期スナップショットは Node 版が並行取得 (既定8
@@ -88,5 +93,5 @@ JSON 化する (Node 版リポジトリの `gen-expected.mjs` がその手順)�
 ## テスト
 
 ```sh
-python -m unittest discover -s tests   # 80件 (鏡像 + 契約)
+python -m unittest discover -s tests   # 87件 (鏡像 + 契約)
 ```

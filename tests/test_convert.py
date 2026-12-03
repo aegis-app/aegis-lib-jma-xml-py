@@ -21,6 +21,8 @@ from aegis_lib_jma_xml import (
     marine_warning_headline,
     outlook_category_of,
     parse_ashfall_polygon,
+    parse_decimal_coordinate,
+    parse_distant_quake_telegram,
     parse_feed_entries,
     parse_flood_telegram,
     parse_forecast_telegram,
@@ -37,6 +39,7 @@ from aegis_lib_jma_xml import (
     parse_warning_telegram,
     parse_weather_info_telegram,
     quake_advisory_category_of,
+    tsunami_kind_from_comment,
     volcano_category,
     weather_info_category,
 )
@@ -73,7 +76,9 @@ class FeedAndClassificationTest(unittest.TestCase):
             "VPFJ50": "linear-rain-candidate",
             "VFVO50": "volcano", "VFVO56": "volcano", "VFVO60": "volcano",
             "VPWW53": "warning", "VPWW54": None, "VPWW55": None, "VPWW61": None,
-            "VXSE53": None,
+            # 🌍 VXSE53 は遠地地震に関する情報の候補として分類する
+            # (国内と共通コードのため、変換は Head 標題で遠地だけに絞る)
+            "VXSE53": "distant-quake",
             "VYSE50": "quake-advisory", "VYSE51": "quake-advisory",
             "VYSE52": "quake-advisory", "VYSE60": "quake-advisory", "VYSE53": None,
             "VPZI50": "linear-rain-candidate", "VPCI50": "linear-rain-candidate",
@@ -849,6 +854,95 @@ class KeyCollisionCountermeasureTest(unittest.TestCase):
         self.assertEqual(key_segment("速報:12時"), "速報：12時")
         self.assertEqual(key_segment("大雨に関する気象情報"), "大雨に関する気象情報")
         self.assertEqual(key_discriminator("", []), "")
+
+
+# 🌍 遠地地震に関する情報 (VXSE53) のフィクスチャは 2026-11-30 の
+# アリューシャン列島 M7.5 の実電文 (初報・更新報の2件、気象庁の
+# 長期フィード eqvol_l から取得)。国内の対照フィクスチャ
+# (jma-xml-vxse53-quake.xml) は aegis-lib-dmdss の実電文
+# フィクスチャ (2026-11-19 の国内地震) の複製
+class DistantQuakeTest(unittest.TestCase):
+    def test_初報が国外地震の下書きになる(self):
+        d = parse_distant_quake_telegram(fixture("jma-xml-vxse53-distant-quake-1.xml"))
+        self.assertIsNotNone(d)
+        assert d is not None
+        self.assertEqual(d.kind, "quake")
+        # 📌 同一視キーは全経路共通の「発生時刻 + 座標1桁」
+        self.assertEqual(d.key, "551:2026/11/30 12:08:00|@51.6,177.0")
+        # 📌 telegram_id は Head の EventID (発生時刻とは別の値が
+        # 入る実例: EventID は 12:14:30 で発生時刻 12:08 とずれる)
+        self.assertEqual(d.telegram_id, "20261130121430")
+        self.assertEqual(d.origin_time, "2026/11/30 12:08:00")
+        # 🕐 国外地震の time は発表時刻 (判断記録 25 の慣例)
+        self.assertEqual(d.announced_time, "2026/11/30 12:33:00")
+        self.assertEqual(d.time, "2026/11/30 12:33:00")
+        # 📍 震央地名は詳細震央地名が正 (Name は「アリューシャン列島」)
+        self.assertEqual(d.hypocenter, "アリューシャン列島ラット諸島")
+        self.assertEqual(d.magnitude, 7.5)
+        # 📍 座標は10進数度。深さは値に含まれないため None
+        self.assertEqual(d.lat, 51.6)
+        self.assertEqual(d.lon, 177.0)
+        self.assertIsNone(d.depth_km)
+        self.assertEqual(d.max_scale, -1)
+        self.assertTrue(d.foreign)
+        self.assertEqual(d.issue_type, "Foreign")
+        self.assertEqual(d.issue_correct, "発表")
+        # 🌊 初報は「日本への津波の有無については現在調査中」
+        self.assertEqual(d.tsunami_kind, "Checking")
+        self.assertIn("日本への津波の有無については現在調査中です。", d.tsunami_text or "")
+        self.assertIn("ＰＴＷＣでは３０日１２時１５分に津波情報を発表しています。", d.tsunami_text or "")
+        self.assertEqual(d.points, [])
+        self.assertEqual(d.pref_scales, [])
+        self.assertIsNone(d.top_point)
+
+    def test_更新報は同じキーで海面変動の見通しになる(self):
+        d1 = parse_distant_quake_telegram(fixture("jma-xml-vxse53-distant-quake-1.xml"))
+        d2 = parse_distant_quake_telegram(fixture("jma-xml-vxse53-distant-quake-2.xml"))
+        self.assertIsNotNone(d1)
+        self.assertIsNotNone(d2)
+        assert d1 is not None and d2 is not None
+        # 📌 続報は同一イベント (キー・電文 ID が不変) として統合される
+        self.assertEqual(d2.key, d1.key)
+        self.assertEqual(d2.telegram_id, d1.telegram_id)
+        self.assertEqual(d2.origin_time, d1.origin_time)
+        self.assertEqual(d2.announced_time, "2026/11/30 12:54:00")
+        self.assertEqual(d2.time, "2026/11/30 12:54:00")
+        # 🌊 更新報は「若干の海面変動・被害の心配なし」= Forecast
+        # (「心配はありません」を含むが海面変動の判定が優先する)
+        self.assertEqual(d2.tsunami_kind, "Forecast")
+        self.assertIn("若干の海面変動があるかもしれませんが、被害の心配はありません。", d2.tsunami_text or "")
+
+    def test_国内のvxse53は変換しない(self):
+        self.assertIsNone(parse_distant_quake_telegram(fixture("jma-xml-vxse53-quake.xml")))
+
+    def test_tsunami_kind_from_commentは定型文で判定する(self):
+        self.assertEqual(tsunami_kind_from_comment(""), "Unknown")
+        self.assertEqual(
+            tsunami_kind_from_comment("この地震により、日本の沿岸では若干の海面変動があるかもしれませんが、被害の心配はありません。"),
+            "Forecast",
+        )
+        self.assertEqual(tsunami_kind_from_comment("この地震による津波の心配はありません。"), "None")
+        self.assertEqual(tsunami_kind_from_comment("日本への津波の有無については現在調査中です。"), "Checking")
+        self.assertEqual(tsunami_kind_from_comment("津波警報を発表しました。"), "Warning")
+        self.assertEqual(tsunami_kind_from_comment("大津波警報を発表しました。"), "Warning")
+        self.assertEqual(tsunami_kind_from_comment("津波注意報を発表しました。"), "Advisory")
+        self.assertEqual(tsunami_kind_from_comment("震源の近傍で津波発生の可能性があります。"), "Unknown")
+
+    def test_parse_decimal_coordinateは10進数度と深さを読む(self):
+        self.assertEqual(
+            parse_decimal_coordinate("+51.6+177.0/"),
+            {"lat": 51.6, "lon": 177.0, "depth_km": None},
+        )
+        self.assertEqual(
+            parse_decimal_coordinate("-33.5-70.6/"),
+            {"lat": -33.5, "lon": -70.6, "depth_km": None},
+        )
+        self.assertEqual(
+            parse_decimal_coordinate("+35.0+140.0-10000/"),
+            {"lat": 35.0, "lon": 140.0, "depth_km": 10},
+        )
+        self.assertIsNone(parse_decimal_coordinate(""))
+        self.assertIsNone(parse_decimal_coordinate("+95.0+140.0/"))  # 緯度が範囲外
 
 
 if __name__ == "__main__":

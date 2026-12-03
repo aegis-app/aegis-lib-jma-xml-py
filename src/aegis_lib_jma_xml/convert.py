@@ -10,7 +10,8 @@ Atom フィード (随時 / 地震火山) の entry を、リンク先 URL の
 VPFJ50 の一部) / 火山系 (VFVO**) / 気象警報・注意報 (VPWW53) /
 海上警報 (VPZU54・VPCU51) / 海上予報 (VPCY51) / 天気予報
 (VPFD51・VPFG50・VPFW50) / 長期見通し (VPFD60・VPFD61・
-VPFW60・VPAW51・VPZK50・VPCK50・VPZK70・VPCK70)。
+VPFW60・VPAW51・VPZK50・VPCK50・VPZK70・VPCK70) /
+遠地地震に関する情報 (VXSE53 のうち Head 標題で判別するもの)。
 取得と既読管理は source.py の領分で、ここは純粋な変換だけを行う。
 """
 
@@ -18,17 +19,23 @@ from __future__ import annotations
 
 import math
 import re
+from datetime import datetime, timedelta, timezone
 
 from aegis_lib_core import (
     XmlNode,
     child_of,
     child_text,
     descendants,
+    depth_or_null,
     first_descendant,
     join_texts,
+    num_or_null,
     parse_xml,
+    rounded_coord_key,
     to_half_digits,
 )
+from aegis_lib_foreign import normalize_tsunami_kind
+from aegis_lib_wolfx import format_p2p_time
 
 from .tables import JMA_WARNING_CODES, OFFICE_PREF_NAMES, warning_severity
 from .telegram import body_text_of, parse_telegram_parts
@@ -43,6 +50,7 @@ from .types import (
     MarineWarningEntry,
     OutlookDraft,
     QuakeAdvisoryDraft,
+    QuakeDraft,
     RecordRainDraft,
     SedimentDraft,
     SedimentTelegram,
@@ -170,6 +178,13 @@ def classify_data_code(code: str) -> JmaXmlClass:
     # 🌏 地震関連の臨時・解説情報
     if code in ("VYSE50", "VYSE51", "VYSE52", "VYSE60"):
         return "quake-advisory"
+    # 🌍 遠地地震に関する情報 (地震火山フィード): 専用コードは
+    # 無く、国内の震源・震度に関する情報と VXSE53 を共用する
+    # (技術情報 (地震火山編) 第323号)。分類は候補として受け、
+    # 変換時に Head 標題が「遠地地震に関する情報」のものだけを
+    # quake 化する (判断記録 3.13)
+    if code == "VXSE53":
+        return "distant-quake"
     # 🚢 海上警報 (その他フィード): 全般海上警報の正は VPZU54
     # (R08 書式)。VPZU52 は旧書式 (H29) の並行配信で海上着氷
     # 警報を欠くため対象外 (判断記録 18 と同じ作法)
@@ -1177,4 +1192,190 @@ def parse_outlook_telegram(xml: str, code: str) -> OutlookDraft | None:
         valid_until=t.valid_date_time,
         headline=t.headline_text or t.head_title,
         text=body_text_of(t.body),
+    )
+
+
+
+
+# ------------------------------------------
+# 🌍 遠地地震に関する情報 (VXSE53) の変換 → quake
+# ------------------------------------------
+# 📌 判別はコードではなく Head 標題で行う: VXSE53 は国内の
+# 震源・震度に関する情報と共通コードであり、遠地電文だけが
+# Head/Title = 「遠地地震に関する情報」を持つ (技術情報
+# (地震火山編) 第323号 §2(1))。出力は地震の共通形
+# (aegis_lib_foreign の QuakeDraft) で、フィールド規則は
+# DMDSS 経路の電文変換 (aegis_lib_dmdss) にそろえる
+# (判断記録 3.13)
+
+_JST = timezone(timedelta(hours=9))
+
+_EVENT_ID_RE = re.compile(r"^([0-9]{4})([0-9]{2})([0-9]{2})([0-9]{2})([0-9]{2})([0-9]{2})$")
+_DECIMAL_NUM_RE = re.compile(r"([+-][0-9]+(?:\.[0-9]+)?)")
+
+
+def _iso_to_p2p_time(iso: str) -> str:
+    """ISO 8601 → P2P 表記 ("yyyy/MM/dd HH:mm:ss"、JST)。
+
+    解釈できなければ "" (aegis_lib_dmdss の _iso_to_p2p と同じ
+    規則。オフセットが無い場合は JST として解釈する)。
+    """
+    if not iso:
+        return ""
+    try:
+        d = datetime.fromisoformat(iso.strip())
+    except ValueError:
+        return ""
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=_JST)
+    return format_p2p_time(d)
+
+
+def _event_id_to_p2p_time(event_id: str) -> str:
+    """JMA イベント ID (14桁) → P2P 表記の時刻。
+
+    EventID は発生時刻そのものとは限らない (遠地電文の実例では
+    検知側の時刻が入る) ため、OriginTime が読めない場合の
+    予備にだけ使う。
+    """
+    m = _EVENT_ID_RE.match(event_id.strip())
+    if not m:
+        return ""
+    return f"{m.group(1)}/{m.group(2)}/{m.group(3)} {m.group(4)}:{m.group(5)}:{m.group(6)}"
+
+
+def parse_decimal_coordinate(text: str) -> dict | None:
+    """遠地電文の震央座標を読む。
+
+    表記は国内電文の ISO 6709 (度分連結) と違い、符号つき
+    10進数度のペア ("+51.6+177.0/")。第3要素があれば深さ
+    (m) として km へ直す (実電文では深さは値に含まれない
+    ため通常は None)。範囲外・解釈不能は None に倒す。
+    戻り値は {"lat": float, "lon": float, "depth_km": float | None}。
+    """
+    nums = [float(m.group(1)) for m in _DECIMAL_NUM_RE.finditer(text or "")]
+    if len(nums) < 2:
+        return None
+    lat, lon = nums[0], nums[1]
+    if not (math.isfinite(lat) and math.isfinite(lon)):
+        return None
+    if lat < -90 or lat > 90 or lon < -180 or lon > 180:
+        return None
+    depth_km = depth_or_null(abs(nums[2]) / 1000) if len(nums) >= 3 else None
+    return {"lat": lat, "lon": lon, "depth_km": depth_km}
+
+
+def _comment_text_of(comments: XmlNode | None, name: str) -> str:
+    """Comments 内のコメント文を取り出す (Text 子要素がある形と、
+    要素自体が本文の形の両方に対応。aegis_lib_dmdss と同じ規則)。"""
+    if comments is None:
+        return ""
+    el = child_of(comments, name)
+    if el is None:
+        return ""
+    return child_text(el, "Text") or el.text.strip()
+
+
+def tsunami_kind_from_comment(text: str) -> str:
+    """津波の有無・程度を ForecastComment の定型文から判定する。
+
+    規則は aegis_lib_dmdss の tsunami_kind_from_comment と同一
+    (同じ電文が両経路から届いたとき値が食い違うと同一イベント
+    の内容が分裂するため)。「若干の海面変動」は気象庁の津波
+    予報 (若干の海面変動) に当たる定型文で、tsunamiKind として
+    は "Forecast" に写す (判断記録 3.13)。
+    """
+    if not text:
+        return "Unknown"
+    # 📌 「若干の海面変動」の定型文にも「被害の心配はありません」が
+    # 含まれるため、こちらを先に判定する
+    if "若干の海面変動" in text:
+        return "Forecast"
+    if "心配はありません" in text:
+        return "None"
+    if "調査中" in text:
+        return "Checking"
+    if "大津波警報" in text or "津波警報" in text:
+        return "Warning"
+    if "津波注意報" in text:
+        return "Advisory"
+    return "Unknown"
+
+
+def parse_distant_quake_telegram(xml: str) -> QuakeDraft | None:
+    """遠地地震に関する情報の電文を quake の下書きへ変換する。
+
+    Head 標題が「遠地地震に関する情報」でない電文 (国内の
+    VXSE53) と、必須部 (発表日時・震源要素・震央地名) が
+    読めない電文は None。
+    """
+    t = parse_telegram_parts(xml)
+    if t is None or not t.report_date_time or t.body is None:
+        return None
+    # 🌍 判別の正は Head 標題 (Control 標題は遠地・国内とも
+    # 「震源・震度に関する情報」で区別できない)
+    if t.head_title != "遠地地震に関する情報":
+        return None
+    eq = child_of(t.body, "Earthquake")
+    if eq is None:
+        return None
+    hypo = child_of(eq, "Hypocenter")
+    area = child_of(hypo, "Area") if hypo is not None else None
+    if area is None:
+        return None
+    # 📍 震央地名は詳細震央地名 (DetailedName) を正とする
+    # (気象庁の表示名は詳細側。無ければ Name へフォールバック)
+    hypocenter = child_text(area, "DetailedName") or child_text(area, "Name")
+    if not hypocenter:
+        return None
+    coord = parse_decimal_coordinate(child_text(area, "Coordinate"))
+    lat = coord["lat"] if coord else None
+    lon = coord["lon"] if coord else None
+    # 📌 負のマグニチュードは欠測として None にする (他経路と同じ)
+    mag_el = child_of(eq, "Magnitude")
+    mag_raw = num_or_null(mag_el.text.strip()) if mag_el is not None else None
+    magnitude = mag_raw if mag_raw is not None and mag_raw >= 0 else None
+    announced_time = _iso_to_p2p_time(t.report_date_time)
+    if not announced_time:
+        return None
+    head = child_of(t.root, "Head")
+    event_id = child_text(head, "EventID") if head is not None else ""
+    origin_time = (
+        _iso_to_p2p_time(child_text(eq, "OriginTime"))
+        or _event_id_to_p2p_time(event_id)
+        or announced_time
+    )
+    # 🌊 津波の評価文は Comments (複数形) の ForecastComment が
+    # 正本。津波コメントは評価文と付加文 (FreeFormComment) を
+    # この順に連結して原文のまま運ぶ
+    comments = child_of(t.body, "Comments")
+    forecast_text = _comment_text_of(comments, "ForecastComment")
+    free_form_text = _comment_text_of(comments, "FreeFormComment")
+    tsunami_text = "\n".join(x for x in (forecast_text, free_form_text) if x) or None
+    coord_key = rounded_coord_key(lat, lon)
+    return QuakeDraft(
+        kind="quake",
+        # 📌 同一視キーは全経路共通の規則 (座標が無い場合のみ震源名)
+        key=f"551:{origin_time}|{coord_key}" if coord_key else f"551:{origin_time}|{hypocenter}",
+        telegram_id=event_id,
+        # 🕐 国外地震の time は発表側の時刻 (判断記録 25 の慣例)
+        time=announced_time,
+        announced_time=announced_time,
+        origin_time=origin_time,
+        hypocenter=hypocenter,
+        magnitude=magnitude,
+        depth_km=coord["depth_km"] if coord else None,
+        # 📳 国外地震は震度観測を持たない (電文に Intensity 要素が無い)
+        max_scale=-1,
+        tsunami_kind=normalize_tsunami_kind(tsunami_kind_from_comment(forecast_text)),
+        tsunami_text=tsunami_text,
+        foreign=True,
+        issue_type="Foreign",
+        issue_correct=t.info_type,
+        lat=lat,
+        lon=lon,
+        top_point=None,
+        top_point_is_area=False,
+        pref_scales=[],
+        points=[],
     )

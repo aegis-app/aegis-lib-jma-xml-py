@@ -28,6 +28,8 @@ from .convert import (
     parse_marine_forecast_telegram,
     parse_marine_warning_telegram,
     parse_outlook_telegram,
+    parse_decimal_coordinate,
+    parse_distant_quake_telegram,
     parse_quake_advisory_telegram,
     parse_record_rain_telegram,
     parse_sediment_telegram,
@@ -36,6 +38,7 @@ from .convert import (
     parse_warning_telegram,
     parse_weather_info_telegram,
     quake_advisory_category_of,
+    tsunami_kind_from_comment,
     volcano_category,
     weather_info_category,
 )
@@ -76,6 +79,8 @@ from .types import (
     QuakeAdvisoryCategory,
     QuakeAdvisoryDraft,
     QuakeAdvisoryEvent,
+    QuakeDraft,
+    QuakeEvent,
     RecordRainDraft,
     RecordRainEvent,
     SedimentDraft,
@@ -137,6 +142,8 @@ __all__ = [
     "QuakeAdvisoryCategory",
     "QuakeAdvisoryDraft",
     "QuakeAdvisoryEvent",
+    "QuakeDraft",
+    "QuakeEvent",
     "RecordRainDraft",
     "RecordRainEvent",
     "SedimentDraft",
@@ -181,6 +188,8 @@ __all__ = [
     "parse_marine_forecast_telegram",
     "parse_marine_warning_telegram",
     "parse_outlook_telegram",
+    "parse_decimal_coordinate",
+    "parse_distant_quake_telegram",
     "parse_quake_advisory_telegram",
     "parse_record_rain_telegram",
     "parse_sediment_telegram",
@@ -190,9 +199,10 @@ __all__ = [
     "parse_warning_telegram",
     "parse_weather_info_telegram",
     "quake_advisory_category_of",
+    "tsunami_kind_from_comment",
     "volcano_category",
     "warning_severity",
     "weather_info_category",
 ]
 
-__version__ = "0.2.2"
+__version__ = "0.2.3"

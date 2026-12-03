@@ -35,6 +35,12 @@ v0.2.0 で追加した4種別 — 海上警報 `marine-warning` / 海上予報
   標題+区域 (quake-advisory は電文コード) を追加した。
   tornado は Head 標題を使うため VPHW50 / VPHW51 の統合は
   維持される
+- **v0.2.3 で遠地地震に関する情報を quake として追加**
+  (Node 版 §3.13): VXSE53 は国内と共通コードのため Head
+  標題で遠地だけに絞り、aegis_lib_foreign の `QuakeDraft`
+  へ変換する。津波の見通しは ForecastComment の定型文から
+  判定し、「若干の海面変動」は `Forecast` (DMDSS と同一の
+  規則)。国内の VXSE53 は対象外
 - 発表官署は編集官署 (EditorialOffice) を正とする (VPCU51 の
   PublishingOffice は管区気象台)
 - 見出し: marine-warning は警報項目から決定的に生成、他の
@@ -65,5 +71,9 @@ v0.2.0 で追加した4種別 — 海上警報 `marine-warning` / 海上予報
   出力 JSON (`tests/fixtures/expected/`、Node 版リポジトリの
   `gen-expected.mjs` で生成) と `to_dict()` の完全一致を
   新15件についても固定する
-- テスト数: Python 80件 (v0.2.2 でキー衝突の回帰テスト8件を
-  追加)。Node 版は69件
+- 遠地地震の契約テストでは、`aegis_lib_foreign` の任意
+  フィールド `feltText` の表現差 (Node 版は欠落時にキー
+  自体が無く、Python 版の `to_dict()` は None で常に出力
+  する) を比較から除く。値の意味は同じ「なし」
+- テスト数: Python 87件 (v0.2.2 でキー衝突の回帰テスト8件、
+  v0.2.3 で遠地地震の7件を追加)。Node 版は75件

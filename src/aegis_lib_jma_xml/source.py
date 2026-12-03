@@ -39,6 +39,7 @@ from .convert import (
     parse_marine_forecast_telegram,
     parse_marine_warning_telegram,
     parse_outlook_telegram,
+    parse_distant_quake_telegram,
     parse_quake_advisory_telegram,
     parse_record_rain_telegram,
     parse_sediment_telegram,
@@ -138,7 +139,9 @@ class JmaXmlPollResult:
     """フィード1回分のポーリング結果。"""
 
     # 📥 イベント型ドメインの下書き (flood / tornado / record-rain /
-    # linear-rain / volcano / quake-advisory / weather-info)
+    # linear-rain / volcano / quake-advisory / weather-info /
+    # marine-warning / marine-forecast / forecast / outlook /
+    # quake (遠地地震に関する情報))
     drafts: list[JmaXmlDraft] = field(default_factory=list)
     # 🏔️ 土砂災害警戒情報の有効集合の下書き
     sediment_drafts: list[SedimentDraft] = field(default_factory=list)
@@ -346,6 +349,24 @@ class JmaXmlSource:
                 return "failed"
             result.drafts.append(d)
             return "converted"
+        if cls == "distant-quake":
+            d = parse_distant_quake_telegram(xml)
+            if d is not None:
+                result.drafts.append(d)
+                return "converted"
+            # 📌 VXSE53 は国内の震源・震度に関する情報と共通コード。
+            # Head 標題が遠地でない電文は意図的な対象外 (国内地震は
+            # P2P / DMDSS 経路が担う) のため既読にする。遠地電文
+            # なのに変換できない場合と、共通部すら読めない電文は
+            # 形式異常として既読にせず再試行させる (判断記録 3.13)
+            t = parse_telegram_parts(xml)
+            if (
+                t is not None
+                and t.head_title != "遠地地震に関する情報"
+                and _telegram_common_readable(xml)
+            ):
+                return "ignored"
+            return "failed"
         if cls == "marine-warning":
             d = parse_marine_warning_telegram(xml, entry.code)
             if d is None:

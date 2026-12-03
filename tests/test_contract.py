@@ -20,6 +20,7 @@ from pathlib import Path
 
 import _bootstrap  # noqa: F401
 from aegis_lib_jma_xml import (
+    parse_distant_quake_telegram,
     parse_feed_entries,
     parse_flood_telegram,
     parse_forecast_telegram,
@@ -168,6 +169,26 @@ class NodeContractTest(unittest.TestCase):
                 self.assertIsNotNone(d)
                 assert d is not None
                 self.assertEqual(d.to_dict(), load_expected(expected_name))
+
+    # 🌍 遠地地震に関する情報 (v0.2.3)。期待値は Node 版変換器の
+    # 出力 (gen-expected.mjs で生成)
+    def test_遠地地震がnode版と完全一致する(self):
+        cases = [
+            ("jma-xml-vxse53-distant-quake-1.xml", "distant-quake-1.json"),
+            ("jma-xml-vxse53-distant-quake-2.xml", "distant-quake-2.json"),
+        ]
+        for fixture_name, expected_name in cases:
+            with self.subTest(fixture=fixture_name):
+                d = parse_distant_quake_telegram(fixture_text(fixture_name))
+                self.assertIsNotNone(d)
+                assert d is not None
+                got = d.to_dict()
+                # 📌 feltText は aegis_lib_foreign の任意フィールド:
+                # Node 版では欠落 (undefined) のときキー自体が無く、
+                # Python 版の to_dict は None で常に出力する表現差が
+                # あるため、比較からは除く (値の意味は同じ「なし」)
+                got.pop("feltText", None)
+                self.assertEqual(got, load_expected(expected_name))
 
 
 if __name__ == "__main__":

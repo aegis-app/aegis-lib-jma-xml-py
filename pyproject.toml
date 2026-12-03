@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aegis-lib-jma-xml"
-version = "0.2.2"
+version = "0.2.3"
 license = {text = "MIT"}
-description = "気象庁防災情報XML 経路 (警報・洪水・土砂・竜巻・記録的短時間大雨・線状降水帯・火山・地震解説・気象情報) の取り込みライブラリ (Python 版、Aegis ハブ種別ライブラリ)"
+description = "気象庁防災情報XML 経路 (警報・洪水・土砂・竜巻・記録的短時間大雨・線状降水帯・火山・地震解説・気象情報・遠地地震) の取り込みライブラリ (Python 版、Aegis ハブ種別ライブラリ)"
 requires-python = ">=3.11"
-dependencies = ["aegis-lib-core>=0.2.0"]
+dependencies = ["aegis-lib-core>=0.2.0", "aegis-lib-foreign>=0.1.0", "aegis-lib-wolfx>=0.1.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
