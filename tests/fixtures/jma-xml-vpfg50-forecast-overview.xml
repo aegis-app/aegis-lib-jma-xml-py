@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx_add="http://xml.kishou.go.jp/jmaxml1/addition1/">
+<Control>
+<Title>府県天気概況</Title>
+<DateTime>2026-12-03T01:45:31Z</DateTime>
+<Status>通常</Status>
+<EditorialOffice>網走地方気象台</EditorialOffice>
+<PublishingOffice>網走地方気象台</PublishingOffice>
+</Control>
+<Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+<Title>天気概況</Title>
+<ReportDateTime>2026-12-03T10:45:00+09:00</ReportDateTime>
+<TargetDateTime>2026-12-03T10:45:00+09:00</TargetDateTime>
+<EventID/>
+<InfoType>発表</InfoType>
+<Serial/>
+<InfoKind>平文情報</InfoKind>
+<InfoKindVersion>1.0_0</InfoKindVersion>
+<Headline>
+<Text/>
+</Headline>
+</Head>
+<Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/meteorology1/">
+<TargetArea xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/" codeType="気象情報／府県予報区・細分区域等">
+<Name>網走・北見・紋別地方</Name>
+<Code>013000</Code>
+</TargetArea>
+<Notice/>
+<Comment>
+<Text type="本文">　北海道付近は、３日は日本海から前線を伴った低気圧が近づき、急速に発達しながら夜にかけて釧路沖へ進むでしょう。４日は西高東低の気圧配置となり、夜には日本海から前線を伴った低気圧が近づく見込みです。このため、３日は大気の状態が不安定で、４日にかけて気圧の傾きが大きくなるでしょう。
+
+　網走・北見・紋別地方の３日９時の天気は、おおむね曇りとなっています。
+
+　３日は、雪で、網走・紋別地方ではふぶく所があるでしょう。
+
+　４日は、曇り一時雪で、網走・紋別地方ではふぶく所がある見込みです。
+
+　海の波の高さは、３日は、網走地方は２メートルのち１．５メートルとやや高く、紋別地方は１メートルでしょう。４日は、網走地方は２メートルのち３メートルと高くなり、紋別地方は１．５メートルのち２．５メートルとやや高い見込みです。</Text>
+</Comment>
+</Body>
+</Report>

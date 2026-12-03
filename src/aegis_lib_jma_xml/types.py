@@ -19,6 +19,10 @@ QuakeAdvisoryCategory = Literal["nankai-temporary", "nankai-commentary", "hokkai
 WeatherInfoCategory = Literal[
     "大雨", "大雪・暴風雪", "台風", "高温", "低温", "少雨", "早期天候", "その他"
 ]
+# 🚢🌤️ v0.2.0 で追加した4種別の分類 (Node 版 types.ts と同一の語彙)
+MarineWarningCategory = Literal["general", "local"]
+ForecastCategory = Literal["daily", "overview", "weekly"]
+OutlookCategory = Literal["possibility", "early-weather", "seasonal", "two-week"]
 
 
 @dataclass
@@ -576,6 +580,202 @@ class WeatherInfoEvent(WeatherInfoDraft, _EnvelopeFields):
         return _with_envelope(super().to_dict(), self)
 
 
+# ------------------------------------------
+# 🚢 海上警報 (VPZU54 / VPZU53 / VPCU51)
+# ------------------------------------------
+# 📌 v0.2.0 で追加した4種別は aegis-lib-core の EventKind 共用体
+# にまだ無いため、Node 版では封筒を Omit<A2sEventBase, "kind">
+# で差し替えている。Python 版の Event クラスは従来どおり
+# Draft + _EnvelopeFields の形で揃える
+@dataclass
+class MarineWarningEntry:
+    """海上警報の種別1件 (種別 × 対象海域)。"""
+
+    # ⚠️ 警報種別名 (電文の原文)
+    name: str
+    # ⚠️ 警報種別コード (電文の原文)
+    code: str
+    # 📍 その種別の対象海域名 (文書順)
+    areas: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict:
+        return {
+            "name": self.name,
+            "code": self.code,
+            "areas": list(self.areas),
+        }
+
+
+@dataclass
+class MarineWarningDraft:
+    kind: str = field(default="marine-warning")
+    key: str = ""
+    # 📌 "general" (全般海上警報) / "local" (地方海上警報)
+    category: str = ""
+    # 🏢 編集官署 (実発表官署。欠落時は PublishingOffice)
+    office: str = ""
+    title: str = ""
+    # 📍 対象海域の和集合 (文書順)
+    areas: list[str] = field(default_factory=list)
+    warnings: list[MarineWarningEntry] = field(default_factory=list)
+    report_datetime: str = ""
+    time: str = ""
+    valid_until: str | None = None
+    # 📢 生成見出し (Headline/Text は海上系では空)
+    headline: str = ""
+    text: str = ""
+
+    def to_dict(self) -> dict:
+        return {
+            "kind": self.kind,
+            "key": self.key,
+            "category": self.category,
+            "office": self.office,
+            "title": self.title,
+            "areas": list(self.areas),
+            "warnings": [w.to_dict() for w in self.warnings],
+            "reportDatetime": self.report_datetime,
+            "time": self.time,
+            "validUntil": self.valid_until,
+            "headline": self.headline,
+            "text": self.text,
+        }
+
+
+@dataclass
+class MarineWarningEvent(MarineWarningDraft, _EnvelopeFields):
+    def to_dict(self) -> dict:
+        return _with_envelope(super().to_dict(), self)
+
+
+# ------------------------------------------
+# 🚢 海上予報 (VPCY51)
+# ------------------------------------------
+@dataclass
+class MarineForecastDraft:
+    kind: str = field(default="marine-forecast")
+    key: str = ""
+    office: str = ""
+    title: str = ""
+    areas: list[str] = field(default_factory=list)
+    # ⚠️ 予報時点で有効な海上警報 (Body/Warning 由来)
+    warnings: list[MarineWarningEntry] = field(default_factory=list)
+    report_datetime: str = ""
+    time: str = ""
+    target_date_time: str | None = None
+    valid_until: str | None = None
+    headline: str = ""
+    text: str = ""
+
+    def to_dict(self) -> dict:
+        return {
+            "kind": self.kind,
+            "key": self.key,
+            "office": self.office,
+            "title": self.title,
+            "areas": list(self.areas),
+            "warnings": [w.to_dict() for w in self.warnings],
+            "reportDatetime": self.report_datetime,
+            "time": self.time,
+            "targetDateTime": self.target_date_time,
+            "validUntil": self.valid_until,
+            "headline": self.headline,
+            "text": self.text,
+        }
+
+
+@dataclass
+class MarineForecastEvent(MarineForecastDraft, _EnvelopeFields):
+    def to_dict(self) -> dict:
+        return _with_envelope(super().to_dict(), self)
+
+
+# ------------------------------------------
+# 🌤️ 天気予報 (VPFD51 / VPFG50 / VPFW50)
+# ------------------------------------------
+@dataclass
+class ForecastDraft:
+    kind: str = field(default="forecast")
+    key: str = ""
+    # 📌 "daily" (府県天気予報) / "overview" (天気概況) / "weekly" (週間予報)
+    category: str = ""
+    office: str = ""
+    title: str = ""
+    areas: list[str] = field(default_factory=list)
+    report_datetime: str = ""
+    time: str = ""
+    target_date_time: str | None = None
+    valid_until: str | None = None
+    headline: str = ""
+    text: str = ""
+
+    def to_dict(self) -> dict:
+        return {
+            "kind": self.kind,
+            "key": self.key,
+            "category": self.category,
+            "office": self.office,
+            "title": self.title,
+            "areas": list(self.areas),
+            "reportDatetime": self.report_datetime,
+            "time": self.time,
+            "targetDateTime": self.target_date_time,
+            "validUntil": self.valid_until,
+            "headline": self.headline,
+            "text": self.text,
+        }
+
+
+@dataclass
+class ForecastEvent(ForecastDraft, _EnvelopeFields):
+    def to_dict(self) -> dict:
+        return _with_envelope(super().to_dict(), self)
+
+
+# ------------------------------------------
+# 🔭 長期見通し (VPFD60 / VPFD61 / VPFW60 / VPAW51 / VPZK50 /
+# VPCK50 / VPZK70 / VPCK70)
+# ------------------------------------------
+@dataclass
+class OutlookDraft:
+    kind: str = field(default="outlook")
+    key: str = ""
+    # 📌 "possibility" (早期注意情報) / "early-weather" (早期天候
+    # 情報) / "seasonal" (季節予報) / "two-week" (2週間気温予報)
+    category: str = ""
+    office: str = ""
+    title: str = ""
+    areas: list[str] = field(default_factory=list)
+    report_datetime: str = ""
+    time: str = ""
+    target_date_time: str | None = None
+    valid_until: str | None = None
+    headline: str = ""
+    text: str = ""
+
+    def to_dict(self) -> dict:
+        return {
+            "kind": self.kind,
+            "key": self.key,
+            "category": self.category,
+            "office": self.office,
+            "title": self.title,
+            "areas": list(self.areas),
+            "reportDatetime": self.report_datetime,
+            "time": self.time,
+            "targetDateTime": self.target_date_time,
+            "validUntil": self.valid_until,
+            "headline": self.headline,
+            "text": self.text,
+        }
+
+
+@dataclass
+class OutlookEvent(OutlookDraft, _EnvelopeFields):
+    def to_dict(self) -> dict:
+        return _with_envelope(super().to_dict(), self)
+
+
 # 📦 本経路がイベント型ドメインとして出す下書きの判別共用体
 # (Node 版 JmaXmlDraft 相当)。完全集合型の sediment / warning は
 # poll 結果の別フィールドで返るため含まない
@@ -587,4 +787,8 @@ JmaXmlDraft = (
     | VolcanoDraft
     | QuakeAdvisoryDraft
     | WeatherInfoDraft
+    | MarineWarningDraft
+    | MarineForecastDraft
+    | ForecastDraft
+    | OutlookDraft
 )

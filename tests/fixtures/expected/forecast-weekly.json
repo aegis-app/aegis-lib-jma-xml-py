@@ -1,0 +1,16 @@
+{
+  "kind": "forecast",
+  "key": "forecast:VPFW50:名古屋地方気象台:2026-12-03T11:00:00+09:00",
+  "category": "weekly",
+  "office": "名古屋地方気象台",
+  "title": "愛知県府県週間天気予報",
+  "areas": [
+    "愛知県"
+  ],
+  "reportDatetime": "2026-12-03T11:00:00+09:00",
+  "time": "2026-12-03T11:00:00+09:00",
+  "targetDateTime": "2026-12-04T00:00:00+09:00",
+  "validUntil": null,
+  "headline": "愛知県府県週間天気予報",
+  "text": ""
+}

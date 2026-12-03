@@ -5,12 +5,18 @@ Node 版 `aegis-lib-jma-xml` の移植で、外部の開発者が自分の
 プログラムへ解析処理を組み込めるよう、両言語で同じ挙動を
 提供する (二言語方針は `../SPLIT-PLAN.md` 参照)。
 
-対象は Atom フィード (随時 / 地震火山) 経由の9種別:
+対象は Atom フィード (随時 / 地震火山 / 定時 / その他) 経由の
+13種別:
 warning (VPWW53) / flood (VXKO50〜89) / sediment (VXWW50) /
 tornado (VPHW50・51) / record-rain (VPOA50) / linear-rain・
 weather-info (VPZJ50・VPCJ50・VPFJ50 と早期天候情報。定常の
 気象解説情報は意図的に対象外) / volcano (VFVO**) /
-quake-advisory (VYSE50・51・52・60)。
+quake-advisory (VYSE50・51・52・60) / marine-warning
+(VPZU54・VPZU53・VPCU51。VPZU52 は対象外) / marine-forecast
+(VPCY51) / forecast (VPFD51・VPFG50・VPFW50) / outlook
+(VPFD60・VPFD61・VPFW60・VPAW51・VPZK50・VPCK50・VPZK70・
+VPCK70)。海上系はその他フィード、予報系は定時フィードに
+現れる。v0.2.0 の追加種別の設計判断は `DESIGN.md` 参照。
 
 - 変換 (`convert`): フィード entry の分類と電文ごとの変換器。
   完全集合型の sediment / warning は「有効集合の下書き +
@@ -26,7 +32,7 @@ quake-advisory (VYSE50・51・52・60)。
   §6)。aegis-lib-dmdss-py は Stage 4 時点の複製を保持する
 - 警報共通表 (`tables`): 官署コード表 (全58官署)・警報
   コード表・重要度
-- 型 (`types`): 9種別の dataclass。属性は snake_case、
+- 型 (`types`): 13種別の dataclass。属性は snake_case、
   `to_dict()` が Node 版と同一の camelCase 辞書を返す
 
 依存: `aegis-lib-core` (Python 版。汎用 XML パーサ・取得)、
@@ -77,10 +83,10 @@ const result = await source.pollFeed(JMA_XML_EXTRA_FEED_URL);
 通した出力 (`tests/fixtures/expected/*.json`) と Python 版の
 `to_dict()` の完全一致を固定する。期待値の再生成は Node 版
 リポジトリで変換器をビルドし、各フィクスチャを変換して戻り値を
-JSON 化する。
+JSON 化する (Node 版リポジトリの `gen-expected.mjs` がその手順)。
 
 ## テスト
 
 ```sh
-python -m unittest discover -s tests   # 57件 (鏡像 + 契約)
+python -m unittest discover -s tests   # 72件 (鏡像 + 契約)
 ```

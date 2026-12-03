@@ -10,14 +10,23 @@ from pathlib import Path
 
 import _bootstrap  # noqa: F401
 from aegis_lib_jma_xml import (
+    MarineWarningEntry,
     classify_data_code,
     extract_office_code,
     flood_severity,
+    forecast_category_of,
+    marine_warning_category_of,
+    marine_warning_headline,
+    outlook_category_of,
     parse_ashfall_polygon,
     parse_feed_entries,
     parse_flood_telegram,
+    parse_forecast_telegram,
     parse_iso6709_coordinate,
     parse_linear_rain_telegram,
+    parse_marine_forecast_telegram,
+    parse_marine_warning_telegram,
+    parse_outlook_telegram,
     parse_quake_advisory_telegram,
     parse_record_rain_telegram,
     parse_sediment_telegram,
@@ -67,6 +76,15 @@ class FeedAndClassificationTest(unittest.TestCase):
             "VYSE52": "quake-advisory", "VYSE60": "quake-advisory", "VYSE53": None,
             "VPZI50": "linear-rain-candidate", "VPCI50": "linear-rain-candidate",
             "VPFI50": "linear-rain-candidate",
+            # 🚢🌤️ v0.2.0 の新4種別。VPZU52 は旧書式の並行配信
+            # のため対象外 (VPZU54 が正)
+            "VPZU54": "marine-warning", "VPZU53": "marine-warning",
+            "VPCU51": "marine-warning", "VPZU52": None,
+            "VPCY51": "marine-forecast",
+            "VPFD51": "forecast", "VPFG50": "forecast", "VPFW50": "forecast",
+            "VPFD60": "outlook", "VPFD61": "outlook", "VPFW60": "outlook",
+            "VPAW51": "outlook", "VPZK50": "outlook", "VPCK50": "outlook",
+            "VPZK70": "outlook", "VPCK70": "outlook",
             "": None,
         }
         for code, expected in cases.items():
@@ -496,6 +514,246 @@ class WarningTest(unittest.TestCase):
         self.assertIsNone(parse_warning_telegram(fixture("jma-xml-vxww50-sediment.xml"), "150000"))
         self.assertIsNone(parse_warning_telegram("not xml", "130000"))
         self.assertIsNone(parse_warning_telegram("", "130000"))
+
+
+# ------------------------------------------
+# 🚢 海上警報 (Node 版の鏡像)
+# ------------------------------------------
+class MarineWarningTest(unittest.TestCase):
+    def test_vpzu54は全般海上警報として構造化され見出しが生成される(self):
+        d = parse_marine_warning_telegram(fixture("jma-xml-vpzu54-marine-warning.xml"), "VPZU54")
+        self.assertIsNotNone(d)
+        assert d is not None
+        self.assertEqual(d.kind, "marine-warning")
+        self.assertEqual(d.category, "general")
+        # 🏢 編集官署 (気象庁本庁) がキーと office の正
+        self.assertEqual(d.key, "marine-warning:VPZU54:気象庁本庁:2026-12-03T05:25:00+09:00")
+        self.assertEqual(d.office, "気象庁本庁")
+        self.assertEqual(d.title, "全般海上警報")
+        self.assertEqual(len(d.warnings), 6)
+        self.assertEqual(
+            [(w.name, w.code) for w in d.warnings],
+            [
+                ("海上強風警報", "21"),
+                ("海上強風警報", "21"),
+                ("海上濃霧警報", "11"),
+                ("海上濃霧警報", "11"),
+                ("海上着氷警報", "10"),
+                ("海上着氷警報", "10"),
+            ],
+        )
+        # 📌 海上着氷警報は VPZU54 (R08) にだけある項目。旧書式
+        # VPZU52 を正にすると欠落する (VPZU54 採用の根拠)
+        self.assertIn("海上着氷警報", [w.name for w in d.warnings])
+        # 📢 見出しは種別ごとに海域をまとめて決定的に生成する
+        self.assertEqual(
+            d.headline,
+            "海上強風警報（低気圧）、海上濃霧警報（日本海、黄海、東シナ海、緯度経度領域）、海上着氷警報（オホーツク海、日本海、カムチャツカの東）",
+        )
+        self.assertEqual(d.valid_until, "2026-12-04T03:00:00+09:00")
+        self.assertEqual(d.time, "2026-12-03T05:25:00+09:00")
+
+    def test_vpcu51は地方海上警報として編集官署で発行される(self):
+        d = parse_marine_warning_telegram(fixture("jma-xml-vpcu51-marine-warning-nagasaki.xml"), "VPCU51")
+        self.assertIsNotNone(d)
+        assert d is not None
+        self.assertEqual(d.category, "local")
+        # 🏢 PublishingOffice は福岡管区気象台だが、実発表官署である
+        # 編集官署 (長崎地方気象台) を正とする
+        self.assertEqual(d.office, "長崎地方気象台")
+        self.assertEqual(d.key, "marine-warning:VPCU51:長崎地方気象台:2026-12-03T05:35:00+09:00")
+        self.assertEqual(
+            [(w.name, w.areas) for w in d.warnings],
+            [
+                ("海上風警報", ["長崎西海上"]),
+                ("海上濃霧警報", ["済州島西海上"]),
+                ("海上濃霧警報", ["長崎西海上"]),
+            ],
+        )
+        self.assertEqual(d.areas, ["長崎西海上", "済州島西海上"])
+        self.assertEqual(d.headline, "海上風警報（長崎西海上）、海上濃霧警報（済州島西海上、長崎西海上）")
+
+    def test_vpcu51沖縄は濃霧警報1件(self):
+        d = parse_marine_warning_telegram(fixture("jma-xml-vpcu51-marine-warning-okinawa.xml"), "VPCU51")
+        self.assertIsNotNone(d)
+        assert d is not None
+        self.assertEqual(d.office, "沖縄気象台")
+        self.assertEqual(
+            [w.to_dict() for w in d.warnings],
+            [{"name": "海上濃霧警報", "code": "11", "areas": ["東シナ海南部"]}],
+        )
+        self.assertEqual(d.headline, "海上濃霧警報（東シナ海南部）")
+
+    def test_系統対応と見出しヘルパと対象外コード(self):
+        self.assertEqual(marine_warning_category_of("VPZU54"), "general")
+        self.assertEqual(marine_warning_category_of("VPZU53"), "general")
+        self.assertEqual(marine_warning_category_of("VPCU51"), "local")
+        self.assertIsNone(marine_warning_category_of("VPZU52"))
+        self.assertIsNone(marine_warning_category_of("VPWW53"))
+        # 📢 生成見出し: 同種別は海域を統合し、種別が無ければ
+        # フォールバックをそのまま返す
+        self.assertEqual(
+            marine_warning_headline(
+                [
+                    MarineWarningEntry(name="海上風警報", code="20", areas=["A"]),
+                    MarineWarningEntry(name="海上風警報", code="20", areas=["B", "A"]),
+                ],
+                "fb",
+            ),
+            "海上風警報（A、B）",
+        )
+        self.assertEqual(marine_warning_headline([], "fb"), "fb")
+        # 📌 対象外コード・解釈できない入力は None
+        self.assertIsNone(parse_marine_warning_telegram(fixture("jma-xml-vpzu54-marine-warning.xml"), "VPZU52"))
+        self.assertIsNone(parse_marine_warning_telegram("not xml", "VPZU54"))
+        self.assertIsNone(parse_marine_warning_telegram("", "VPCU51"))
+
+
+class MarineForecastTest(unittest.TestCase):
+    def test_vpcy51は予報時点で有効な警報と対象海域を持つ(self):
+        d = parse_marine_forecast_telegram(fixture("jma-xml-vpcy51-marine-forecast.xml"), "VPCY51")
+        self.assertIsNotNone(d)
+        assert d is not None
+        self.assertEqual(d.kind, "marine-forecast")
+        self.assertEqual(d.key, "marine-forecast:VPCY51:長崎地方気象台:2026-12-03T07:00:00+09:00")
+        self.assertEqual(d.office, "長崎地方気象台")
+        self.assertEqual(d.areas, ["済州島西海上", "長崎西海上", "女島南西海上", "九州西方海上"])
+        # ⚠️ Body/Warning の有効な警報だけが入る (「海上警報なし」の
+        # 海域 女島南西海上 は Kind を持たないため warnings には無い)
+        self.assertEqual(
+            [w.to_dict() for w in d.warnings],
+            [
+                {"name": "海上濃霧警報", "code": "11", "areas": ["済州島西海上"]},
+                {"name": "海上風警報", "code": "20", "areas": ["長崎西海上"]},
+                {"name": "海上濃霧警報", "code": "11", "areas": ["長崎西海上"]},
+            ],
+        )
+        self.assertEqual(d.target_date_time, "2026-12-03T07:00:00+09:00")
+        self.assertEqual(d.headline, "長崎海上気象")  # Headline/Text が空のため標題
+        self.assertIsNone(parse_marine_forecast_telegram("not xml", "VPCY51"))
+
+
+class ForecastTest(unittest.TestCase):
+    def test_vpfd51は府県天気予報として区域を持つ(self):
+        d = parse_forecast_telegram(fixture("jma-xml-vpfd51-forecast.xml"), "VPFD51")
+        self.assertIsNotNone(d)
+        assert d is not None
+        self.assertEqual(d.kind, "forecast")
+        self.assertEqual(d.category, "daily")
+        self.assertEqual(d.key, "forecast:VPFD51:室蘭地方気象台:2026-12-03T11:00:00+09:00")
+        self.assertEqual(d.areas, ["胆振地方", "日高地方"])
+        self.assertEqual(d.target_date_time, "2026-12-03T11:00:00+09:00")
+        self.assertEqual(d.headline, "胆振・日高地方府県天気予報")
+
+    def test_vpfg50は概況で区域を持たない(self):
+        d = parse_forecast_telegram(fixture("jma-xml-vpfg50-forecast-overview.xml"), "VPFG50")
+        self.assertIsNotNone(d)
+        assert d is not None
+        self.assertEqual(d.category, "overview")
+        self.assertEqual(d.areas, [])
+        self.assertTrue(d.text.startswith("北海道付近は、３日は日本海から前線を伴った低気圧が近づき"))
+        self.assertEqual(d.headline, "天気概況")
+
+    def test_vpfw50は週間で系統対応と対象外コード(self):
+        d = parse_forecast_telegram(fixture("jma-xml-vpfw50-forecast-weekly.xml"), "VPFW50")
+        self.assertIsNotNone(d)
+        assert d is not None
+        self.assertEqual(d.category, "weekly")
+        self.assertEqual(d.key, "forecast:VPFW50:名古屋地方気象台:2026-12-03T11:00:00+09:00")
+        self.assertEqual(d.areas, ["愛知県"])
+        self.assertEqual(d.target_date_time, "2026-12-04T00:00:00+09:00")
+        self.assertEqual(forecast_category_of("VPFD51"), "daily")
+        self.assertEqual(forecast_category_of("VPFG50"), "overview")
+        self.assertEqual(forecast_category_of("VPFW50"), "weekly")
+        self.assertIsNone(forecast_category_of("VPFD60"))
+        self.assertIsNone(parse_forecast_telegram(fixture("jma-xml-vpfd51-forecast.xml"), "VPFD60"))
+        self.assertIsNone(parse_forecast_telegram("not xml", "VPFD51"))
+
+
+class OutlookTest(unittest.TestCase):
+    def test_vpfd60とvpfd61は早期注意情報でキーがコードで分かれる(self):
+        d60 = parse_outlook_telegram(fixture("jma-xml-vpfd60-outlook-possibility.xml"), "VPFD60")
+        d61 = parse_outlook_telegram(fixture("jma-xml-vpfd61-outlook-possibility.xml"), "VPFD61")
+        self.assertIsNotNone(d60)
+        self.assertIsNotNone(d61)
+        assert d60 is not None and d61 is not None
+        self.assertEqual(d60.category, "possibility")
+        self.assertEqual(d61.category, "possibility")
+        # 📌 同官署・同時刻の並行発表でもキーが衝突しない (キーに
+        # 電文コードを含む理由)
+        self.assertEqual(d60.key, "outlook:VPFD60:室蘭地方気象台:2026-12-03T11:00:00+09:00")
+        self.assertEqual(d61.key, "outlook:VPFD61:室蘭地方気象台:2026-12-03T11:00:00+09:00")
+        self.assertNotEqual(d60.key, d61.key)
+        self.assertEqual(d60.areas, ["胆振地方", "日高地方"])
+        self.assertIn("胆振地方では、４日までの期間内に", d60.text)
+        self.assertIn("胆振地方では、５日までの期間内に", d61.text)
+
+    def test_vpfw60は確率表のみでも変換される(self):
+        d = parse_outlook_telegram(fixture("jma-xml-vpfw60-outlook-possibility.xml"), "VPFW60")
+        self.assertIsNotNone(d)
+        assert d is not None
+        self.assertEqual(d.category, "possibility")
+        self.assertEqual(d.areas, ["鳥取県"])
+        self.assertEqual(d.text, "")  # 確率表のみで散文 Text を持たない
+        self.assertEqual(d.headline, "鳥取県早期注意情報（明々後日以降）")
+        self.assertEqual(d.target_date_time, "2026-12-05T00:00:00+09:00")
+
+    def test_vpaw51は早期天候情報で有効期限を持つ(self):
+        d = parse_outlook_telegram(fixture("jma-xml-vpaw51-outlook-early-weather.xml"), "VPAW51")
+        self.assertIsNotNone(d)
+        assert d is not None
+        self.assertEqual(d.category, "early-weather")
+        self.assertEqual(d.key, "outlook:VPAW51:鹿児島地方気象台:2026-11-30T14:30:00+09:00")
+        self.assertEqual(d.areas, ["九州南部・奄美地方"])
+        self.assertEqual(d.valid_until, "2026-12-05T14:30:00+09:00")
+        self.assertIn("５日平均地域気温平年差", d.text)
+
+    def test_vpzk50とvpck50は季節予報で見出し文をそのまま持つ(self):
+        z = parse_outlook_telegram(fixture("jma-xml-vpzk50-outlook-seasonal.xml"), "VPZK50")
+        self.assertIsNotNone(z)
+        assert z is not None
+        self.assertEqual(z.category, "seasonal")
+        # 📢 季節予報は Headline/Text を持つ数少ない予報系電文。
+        # 原文をそのまま見出しにする
+        self.assertEqual(
+            z.headline,
+            "北日本では期間のはじめに、東・西日本と沖縄・奄美では期間の前半は気温がかなり高くなる見込みです。",
+        )
+        self.assertIn("全国", z.areas)
+        self.assertIn("北日本", z.areas)
+        self.assertEqual(z.target_date_time, "2026-11-28T00:00:00+09:00")
+        c = parse_outlook_telegram(fixture("jma-xml-vpck50-outlook-seasonal.xml"), "VPCK50")
+        self.assertIsNotNone(c)
+        assert c is not None
+        self.assertEqual(c.category, "seasonal")
+        self.assertEqual(c.office, "沖縄気象台")
+        self.assertEqual(c.areas, ["沖縄地方"])
+        self.assertEqual(c.headline, "期間の前半は、気温がかなり高くなる見込みです。")
+
+    def test_vpzk70とvpck70は2週間気温予報で系統対応(self):
+        z = parse_outlook_telegram(fixture("jma-xml-vpzk70-outlook-2week.xml"), "VPZK70")
+        self.assertIsNotNone(z)
+        assert z is not None
+        self.assertEqual(z.category, "two-week")
+        self.assertEqual(z.areas, [])  # 概況は散文のみで区域を持たない
+        self.assertIn("北海道地方の気温は", z.text)
+        c = parse_outlook_telegram(fixture("jma-xml-vpck70-outlook-2week.xml"), "VPCK70")
+        self.assertIsNotNone(c)
+        assert c is not None
+        self.assertEqual(c.category, "two-week")
+        self.assertEqual(len(c.areas), 16)
+        self.assertIn("関東甲信地方", c.areas)
+        self.assertEqual(outlook_category_of("VPFD60"), "possibility")
+        self.assertEqual(outlook_category_of("VPFD61"), "possibility")
+        self.assertEqual(outlook_category_of("VPFW60"), "possibility")
+        self.assertEqual(outlook_category_of("VPAW51"), "early-weather")
+        self.assertEqual(outlook_category_of("VPZK50"), "seasonal")
+        self.assertEqual(outlook_category_of("VPCK50"), "seasonal")
+        self.assertEqual(outlook_category_of("VPZK70"), "two-week")
+        self.assertEqual(outlook_category_of("VPCK70"), "two-week")
+        self.assertIsNone(outlook_category_of("VPFD51"))
+        self.assertIsNone(parse_outlook_telegram(fixture("jma-xml-vpzk50-outlook-seasonal.xml"), "VPFD51"))
+        self.assertIsNone(parse_outlook_telegram("not xml", "VPZK50"))
 
 
 if __name__ == "__main__":

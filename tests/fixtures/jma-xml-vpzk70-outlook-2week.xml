@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx_add="http://xml.kishou.go.jp/jmaxml1/addition1/">
+    <Control>
+        <Title>全般季節予報（２週間気温予報）</Title>
+        <DateTime>2026-12-02T05:02:44Z</DateTime>
+        <Status>通常</Status>
+        <EditorialOffice>気象庁本庁</EditorialOffice>
+        <PublishingOffice>気象庁</PublishingOffice>
+    </Control>
+    <Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+        <Title>２週間気温予報（概況）</Title>
+        <ReportDateTime>2026-12-02T14:30:00+09:00</ReportDateTime>
+        <TargetDateTime>2026-12-10T00:00:00+09:00</TargetDateTime>
+        <EventID/>
+        <InfoType>発表</InfoType>
+        <Serial/>
+        <InfoKind>平文情報</InfoKind>
+        <InfoKindVersion>1.0_0</InfoKindVersion>
+        <Headline>
+            <Text/>
+        </Headline>
+    </Head>
+    <Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/meteorology1/">
+        <Notice/>
+        <Comment>
+            <Text type="本文">　北海道地方の気温は、向こう１週間程度は平年並の日が多く、その後は低い日が多いでしょう。
+　東北地方の気温は、向こう１０日間程度は暖かい空気に覆われやすいため高く、かなり高い日もあるでしょう。農作物の管理等に注意してください。その後は平年並でしょう。
+　東・西日本と沖縄・奄美の向こう２週間の気温は、暖かい空気に覆われやすいため、かなり高い日が多い見込みです。農作物の管理等に注意してください。</Text>
+        </Comment>
+    </Body>
+</Report>

@@ -7,7 +7,10 @@ Atom フィード (随時 / 地震火山) の entry を、リンク先 URL の
 対象は電文系ドメイン: 指定河川洪水予報 (VXKO**) / 土砂災害
 警戒情報 (VXWW50) / 竜巻注意情報 (VPHW50・51) / 記録的短時間
 大雨情報 (VPOA50) / 顕著な大雨に関する情報 (VPZJ50・VPCJ50・
-VPFJ50 の一部) / 火山系 (VFVO**) / 気象警報・注意報 (VPWW53)。
+VPFJ50 の一部) / 火山系 (VFVO**) / 気象警報・注意報 (VPWW53) /
+海上警報 (VPZU54・VPCU51) / 海上予報 (VPCY51) / 天気予報
+(VPFD51・VPFG50・VPFW50) / 長期見通し (VPFD60・VPFD61・
+VPFW60・VPAW51・VPZK50・VPCK50・VPZK70・VPCK70)。
 取得と既読管理は source.py の領分で、ここは純粋な変換だけを行う。
 """
 
@@ -33,7 +36,12 @@ from .types import (
     FeedEntry,
     FloodDraft,
     FloodStation,
+    ForecastDraft,
     LinearRainDraft,
+    MarineForecastDraft,
+    MarineWarningDraft,
+    MarineWarningEntry,
+    OutlookDraft,
     QuakeAdvisoryDraft,
     RecordRainDraft,
     SedimentDraft,
@@ -138,6 +146,25 @@ def classify_data_code(code: str) -> JmaXmlClass:
     # 🌏 地震関連の臨時・解説情報
     if code in ("VYSE50", "VYSE51", "VYSE52", "VYSE60"):
         return "quake-advisory"
+    # 🚢 海上警報 (その他フィード): 全般海上警報の正は VPZU54
+    # (R08 書式)。VPZU52 は旧書式 (H29) の並行配信で海上着氷
+    # 警報を欠くため対象外 (判断記録 18 と同じ作法)
+    if code in ("VPZU54", "VPZU53", "VPCU51"):
+        return "marine-warning"
+    # 🚢 海上予報 (その他フィード)
+    if code == "VPCY51":
+        return "marine-forecast"
+    # 🌤️ 天気予報 (定時フィード)
+    if code in ("VPFD51", "VPFG50", "VPFW50"):
+        return "forecast"
+    # 🔭 長期見通し (定時フィード)
+    if code in (
+        "VPFD60", "VPFD61", "VPFW60",
+        "VPAW51",
+        "VPZK50", "VPCK50",
+        "VPZK70", "VPCK70",
+    ):
+        return "outlook"
     return None
 
 
@@ -885,4 +912,215 @@ def parse_volcano_telegram(xml: str, code: str) -> VolcanoDraft | None:
         ),
         eruption=_volcano_eruption(t.body),
         ashfall=_volcano_ashfall(t.body) if category == "降灰予報" else None,
+    )
+
+
+# ------------------------------------------
+# 🚢 海上警報 (VPZU54 / VPZU53 / VPCU51) の変換
+# ------------------------------------------
+def marine_warning_category_of(code: str) -> str | None:
+    """電文コードから海上警報の系統を返す。対象外は None。"""
+    if code in ("VPZU54", "VPZU53"):
+        return "general"
+    if code == "VPCU51":
+        return "local"
+    return None
+
+
+def marine_warning_headline(entries: list[MarineWarningEntry], fallback: str) -> str:
+    """海上警報の見出しを生成する (種別ごとに海域を文書順に統合)。"""
+    if not entries:
+        return fallback
+    by_name: dict[str, list[str]] = {}
+    for e in entries:
+        arr = by_name.setdefault(e.name, [])
+        for a in e.areas:
+            if a not in arr:
+                arr.append(a)
+    return "、".join(
+        f"{name}（{'、'.join(areas)}）" if areas else name
+        for name, areas in by_name.items()
+    )
+
+
+def parse_marine_warning_telegram(xml: str, code: str) -> MarineWarningDraft | None:
+    """海上警報の電文を下書きへ変換する。必須部が読めなければ None。"""
+    category = marine_warning_category_of(code)
+    if category is None:
+        return None
+    t = parse_telegram_parts(xml)
+    if t is None or not t.report_date_time:
+        return None
+    # 🏢 実発表官署は編集官署 (竜巻と同じ作法)
+    office = t.editorial_office or t.publishing_office
+    if not office:
+        return None
+    warnings: list[MarineWarningEntry] = []
+    for info in t.headline_infos:
+        for item in info.items:
+            if not item.kind_name:
+                continue
+            warnings.append(
+                MarineWarningEntry(
+                    name=item.kind_name,
+                    code=item.kind_code,
+                    areas=[a["name"] for a in item.areas],
+                )
+            )
+    areas: list[str] = []
+    for w in warnings:
+        for a in w.areas:
+            if a not in areas:
+                areas.append(a)
+    return MarineWarningDraft(
+        key=f"marine-warning:{code}:{office}:{t.report_date_time}",
+        category=category,
+        office=office,
+        title=t.head_title,
+        areas=areas,
+        warnings=warnings,
+        report_datetime=t.report_date_time,
+        time=t.report_date_time,
+        valid_until=t.valid_date_time,
+        headline=marine_warning_headline(warnings, t.headline_text or t.head_title),
+        text=body_text_of(t.body),
+    )
+
+
+# ------------------------------------------
+# 📍 予報系電文の対象区域 (Body の Area 名の和集合・文書順)
+# ------------------------------------------
+def body_area_names(body: XmlNode | None) -> list[str]:
+    """Body 内の Area 名を文書順に重複なく集める。"""
+    if body is None:
+        return []
+    out: list[str] = []
+    for area in descendants(body, "Area"):
+        name = child_text(area, "Name")
+        if name and name not in out:
+            out.append(name)
+    return out
+
+
+# ------------------------------------------
+# 🚢 海上予報 (VPCY51) の変換
+# ------------------------------------------
+def parse_marine_forecast_telegram(xml: str, code: str) -> MarineForecastDraft | None:
+    """海上予報の電文を下書きへ変換する。必須部が読めなければ None。"""
+    t = parse_telegram_parts(xml)
+    if t is None or not t.report_date_time:
+        return None
+    office = t.editorial_office or t.publishing_office
+    if not office:
+        return None
+    warnings: list[MarineWarningEntry] = []
+    warning_block = (
+        next((c for c in t.body.children if c.name == "Warning"), None)
+        if t.body is not None
+        else None
+    )
+    if warning_block is not None:
+        for item in [c for c in warning_block.children if c.name == "Item"]:
+            area_node = child_of(item, "Area")
+            area_name = child_text(area_node, "Name") if area_node is not None else ""
+            for kind_node in [c for c in item.children if c.name == "Kind"]:
+                name = child_text(kind_node, "Name")
+                if not name:
+                    continue  # 「海上警報なし」の Kind は落とす
+                warnings.append(
+                    MarineWarningEntry(
+                        name=name,
+                        code=child_text(kind_node, "Code"),
+                        areas=[area_name] if area_name else [],
+                    )
+                )
+    return MarineForecastDraft(
+        key=f"marine-forecast:{code}:{office}:{t.report_date_time}",
+        office=office,
+        title=t.head_title,
+        areas=body_area_names(t.body),
+        warnings=warnings,
+        report_datetime=t.report_date_time,
+        time=t.report_date_time,
+        target_date_time=t.target_date_time,
+        valid_until=t.valid_date_time,
+        headline=t.headline_text or t.head_title,
+        text=body_text_of(t.body),
+    )
+
+
+# ------------------------------------------
+# 🌤️ 天気予報 (VPFD51 / VPFG50 / VPFW50) の変換
+# ------------------------------------------
+def forecast_category_of(code: str) -> str | None:
+    """電文コードから天気予報の系統を返す。対象外は None。"""
+    return {"VPFD51": "daily", "VPFG50": "overview", "VPFW50": "weekly"}.get(code)
+
+
+def parse_forecast_telegram(xml: str, code: str) -> ForecastDraft | None:
+    """天気予報の電文を下書きへ変換する。必須部が読めなければ None。"""
+    category = forecast_category_of(code)
+    if category is None:
+        return None
+    t = parse_telegram_parts(xml)
+    if t is None or not t.report_date_time:
+        return None
+    office = t.editorial_office or t.publishing_office
+    if not office:
+        return None
+    return ForecastDraft(
+        key=f"forecast:{code}:{office}:{t.report_date_time}",
+        category=category,
+        office=office,
+        title=t.head_title,
+        areas=body_area_names(t.body),
+        report_datetime=t.report_date_time,
+        time=t.report_date_time,
+        target_date_time=t.target_date_time,
+        valid_until=t.valid_date_time,
+        headline=t.headline_text or t.head_title,
+        text=body_text_of(t.body),
+    )
+
+
+# ------------------------------------------
+# 🔭 長期見通し (VPFD60 / VPFD61 / VPFW60 / VPAW51 / VPZK50 /
+# VPCK50 / VPZK70 / VPCK70) の変換
+# ------------------------------------------
+def outlook_category_of(code: str) -> str | None:
+    """電文コードから長期見通しの系統を返す。対象外は None。"""
+    if code in ("VPFD60", "VPFD61", "VPFW60"):
+        return "possibility"
+    if code == "VPAW51":
+        return "early-weather"
+    if code in ("VPZK50", "VPCK50"):
+        return "seasonal"
+    if code in ("VPZK70", "VPCK70"):
+        return "two-week"
+    return None
+
+
+def parse_outlook_telegram(xml: str, code: str) -> OutlookDraft | None:
+    """長期見通しの電文を下書きへ変換する。必須部が読めなければ None。"""
+    category = outlook_category_of(code)
+    if category is None:
+        return None
+    t = parse_telegram_parts(xml)
+    if t is None or not t.report_date_time:
+        return None
+    office = t.editorial_office or t.publishing_office
+    if not office:
+        return None
+    return OutlookDraft(
+        key=f"outlook:{code}:{office}:{t.report_date_time}",
+        category=category,
+        office=office,
+        title=t.head_title,
+        areas=body_area_names(t.body),
+        report_datetime=t.report_date_time,
+        time=t.report_date_time,
+        target_date_time=t.target_date_time,
+        valid_until=t.valid_date_time,
+        headline=t.headline_text or t.head_title,
+        text=body_text_of(t.body),
     )

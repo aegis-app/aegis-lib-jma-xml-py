@@ -58,6 +58,8 @@ class TelegramParts:
     publishing_office: str
     head_title: str
     report_date_time: str
+    # 🕐 対象時刻 (Head/TargetDateTime)。予報系電文が持つ。欠落・空は None
+    target_date_time: str | None
     valid_date_time: str | None
     info_type: str
     headline_text: str
@@ -99,6 +101,7 @@ def parse_telegram_parts(xml: str) -> TelegramParts | None:
                 )
             headline_infos.append(HeadlineInfo(type=info.attrs.get("type", ""), items=items))
     valid = child_text(head, "ValidDateTime")
+    target = child_text(head, "TargetDateTime")
     return TelegramParts(
         root=root,
         control_title=child_text(control, "Title"),
@@ -106,6 +109,7 @@ def parse_telegram_parts(xml: str) -> TelegramParts | None:
         publishing_office=child_text(control, "PublishingOffice"),
         head_title=child_text(head, "Title"),
         report_date_time=child_text(head, "ReportDateTime"),
+        target_date_time=target if target else None,
         valid_date_time=valid if valid else None,
         info_type=child_text(head, "InfoType"),
         headline_text=child_text(headline, "Text") if headline is not None else "",

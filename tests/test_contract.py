@@ -22,7 +22,11 @@ import _bootstrap  # noqa: F401
 from aegis_lib_jma_xml import (
     parse_feed_entries,
     parse_flood_telegram,
+    parse_forecast_telegram,
     parse_linear_rain_telegram,
+    parse_marine_forecast_telegram,
+    parse_marine_warning_telegram,
+    parse_outlook_telegram,
     parse_quake_advisory_telegram,
     parse_record_rain_telegram,
     parse_sediment_telegram,
@@ -134,6 +138,33 @@ class NodeContractTest(unittest.TestCase):
         for fixture_name, code, expected_name in cases:
             with self.subTest(fixture=fixture_name):
                 d = parse_volcano_telegram(fixture_text(fixture_name), code)
+                self.assertIsNotNone(d)
+                assert d is not None
+                self.assertEqual(d.to_dict(), load_expected(expected_name))
+
+    # 🚢🌤️ v0.2.0 の新4種別 (実フィクスチャ15件)。期待値は
+    # Node 版変換器の出力 (gen-expected.mjs で生成)
+    def test_new_kinds(self) -> None:
+        cases = [
+            ("jma-xml-vpzu54-marine-warning.xml", "VPZU54", "marine-warning-vpzu54.json", parse_marine_warning_telegram),
+            ("jma-xml-vpcu51-marine-warning-nagasaki.xml", "VPCU51", "marine-warning-vpcu51-nagasaki.json", parse_marine_warning_telegram),
+            ("jma-xml-vpcu51-marine-warning-okinawa.xml", "VPCU51", "marine-warning-vpcu51-okinawa.json", parse_marine_warning_telegram),
+            ("jma-xml-vpcy51-marine-forecast.xml", "VPCY51", "marine-forecast.json", parse_marine_forecast_telegram),
+            ("jma-xml-vpfd51-forecast.xml", "VPFD51", "forecast-daily.json", parse_forecast_telegram),
+            ("jma-xml-vpfg50-forecast-overview.xml", "VPFG50", "forecast-overview.json", parse_forecast_telegram),
+            ("jma-xml-vpfw50-forecast-weekly.xml", "VPFW50", "forecast-weekly.json", parse_forecast_telegram),
+            ("jma-xml-vpfd60-outlook-possibility.xml", "VPFD60", "outlook-possibility-fd60.json", parse_outlook_telegram),
+            ("jma-xml-vpfd61-outlook-possibility.xml", "VPFD61", "outlook-possibility-fd61.json", parse_outlook_telegram),
+            ("jma-xml-vpfw60-outlook-possibility.xml", "VPFW60", "outlook-possibility-fw60.json", parse_outlook_telegram),
+            ("jma-xml-vpaw51-outlook-early-weather.xml", "VPAW51", "outlook-early-weather.json", parse_outlook_telegram),
+            ("jma-xml-vpzk50-outlook-seasonal.xml", "VPZK50", "outlook-seasonal-zk50.json", parse_outlook_telegram),
+            ("jma-xml-vpck50-outlook-seasonal.xml", "VPCK50", "outlook-seasonal-ck50.json", parse_outlook_telegram),
+            ("jma-xml-vpzk70-outlook-2week.xml", "VPZK70", "outlook-2week-zk70.json", parse_outlook_telegram),
+            ("jma-xml-vpck70-outlook-2week.xml", "VPCK70", "outlook-2week-ck70.json", parse_outlook_telegram),
+        ]
+        for fixture_name, code, expected_name, fn in cases:
+            with self.subTest(fixture=fixture_name):
+                d = fn(fixture_text(fixture_name), code)
                 self.assertIsNotNone(d)
                 assert d is not None
                 self.assertEqual(d.to_dict(), load_expected(expected_name))

@@ -1,0 +1,17 @@
+{
+  "kind": "forecast",
+  "key": "forecast:VPFD51:室蘭地方気象台:2026-12-03T11:00:00+09:00",
+  "category": "daily",
+  "office": "室蘭地方気象台",
+  "title": "胆振・日高地方府県天気予報",
+  "areas": [
+    "胆振地方",
+    "日高地方"
+  ],
+  "reportDatetime": "2026-12-03T11:00:00+09:00",
+  "time": "2026-12-03T11:00:00+09:00",
+  "targetDateTime": "2026-12-03T11:00:00+09:00",
+  "validUntil": null,
+  "headline": "胆振・日高地方府県天気予報",
+  "text": ""
+}

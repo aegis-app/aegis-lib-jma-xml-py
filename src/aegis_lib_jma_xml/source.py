@@ -34,7 +34,11 @@ from .convert import (
     extract_office_code,
     parse_feed_entries,
     parse_flood_telegram,
+    parse_forecast_telegram,
     parse_linear_rain_telegram,
+    parse_marine_forecast_telegram,
+    parse_marine_warning_telegram,
+    parse_outlook_telegram,
     parse_quake_advisory_telegram,
     parse_record_rain_telegram,
     parse_sediment_telegram,
@@ -50,6 +54,11 @@ from .types import JmaXmlDraft, SedimentDraft, WarningDraft
 JMA_XML_EXTRA_FEED_URL = "https://www.data.jma.go.jp/developer/xml/feed/extra.xml"
 JMA_XML_EQVOL_FEED_URL = "https://www.data.jma.go.jp/developer/xml/feed/eqvol.xml"
 JMA_XML_EXTRA_L_FEED_URL = "https://www.data.jma.go.jp/developer/xml/feed/extra_l.xml"
+# 🌐 定時フィード (天気予報・長期見通し) とその他フィード
+# (海上警報・海上予報)。v0.2.0 で追加した4種別はこの2フィード
+# にしか現れない
+JMA_XML_REGULAR_FEED_URL = "https://www.data.jma.go.jp/developer/xml/feed/regular.xml"
+JMA_XML_OTHER_FEED_URL = "https://www.data.jma.go.jp/developer/xml/feed/other.xml"
 
 # ------------------------------------------
 # 📚 既読管理 (entry ID の永続化)
@@ -333,6 +342,30 @@ class JmaXmlSource:
             return "converted"
         if cls == "quake-advisory":
             d = parse_quake_advisory_telegram(xml, entry.code)
+            if d is None:
+                return "failed"
+            result.drafts.append(d)
+            return "converted"
+        if cls == "marine-warning":
+            d = parse_marine_warning_telegram(xml, entry.code)
+            if d is None:
+                return "failed"
+            result.drafts.append(d)
+            return "converted"
+        if cls == "marine-forecast":
+            d = parse_marine_forecast_telegram(xml, entry.code)
+            if d is None:
+                return "failed"
+            result.drafts.append(d)
+            return "converted"
+        if cls == "forecast":
+            d = parse_forecast_telegram(xml, entry.code)
+            if d is None:
+                return "failed"
+            result.drafts.append(d)
+            return "converted"
+        if cls == "outlook":
+            d = parse_outlook_telegram(xml, entry.code)
             if d is None:
                 return "failed"
             result.drafts.append(d)

@@ -1,0 +1,1472 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx_add="http://xml.kishou.go.jp/jmaxml1/addition1/">
+<Control>
+<Title>全般海上警報（定時）（Ｒ０８）</Title>
+<DateTime>2026-12-02T20:25:00Z</DateTime>
+<Status>通常</Status>
+<EditorialOffice>気象庁本庁</EditorialOffice>
+<PublishingOffice>気象庁</PublishingOffice>
+</Control>
+<Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/" xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/">
+<Title>全般海上警報</Title>
+<ReportDateTime>2026-12-03T05:25:00+09:00</ReportDateTime>
+<TargetDateTime>2026-12-03T05:25:00+09:00</TargetDateTime>
+<ValidDateTime>2026-12-04T03:00:00+09:00</ValidDateTime>
+<EventID/>
+<InfoType>発表</InfoType>
+<Serial/>
+<InfoKind>全般海上警報</InfoKind>
+<InfoKindVersion>1.0_3</InfoKindVersion>
+<Headline>
+<Text/>
+<Information type="全般海上警報">
+<Item>
+<Kind>
+<Name>海上強風警報</Name>
+<Code>21</Code>
+</Kind>
+<Areas codeType="全般海上海域名">
+<Area>
+<Name>低気圧</Name>
+<jmx_eb:Circle type="影響範囲">
+<jmx_eb:BasePoint type="実況位置（度）" description="北緯６０度西経１７６度">+60-176/</jmx_eb:BasePoint>
+<jmx_eb:Axes>
+<jmx_eb:Axis>
+<jmx_eb:Direction type="方向" unit="８方位漢字">南西</jmx_eb:Direction>
+<jmx_eb:Radius type="半径" unit="海里" description="１６００海里">1600</jmx_eb:Radius>
+</jmx_eb:Axis>
+<jmx_eb:Axis>
+<jmx_eb:Direction type="方向" unit="８方位漢字">北東</jmx_eb:Direction>
+<jmx_eb:Radius type="半径" unit="海里" description="２００海里">200</jmx_eb:Radius>
+</jmx_eb:Axis>
+</jmx_eb:Axes>
+</jmx_eb:Circle>
+<jmx_eb:Circle type="影響範囲">
+<jmx_eb:BasePoint type="２４時間後位置（度）"/>
+<jmx_eb:Axes>
+<jmx_eb:Axis>
+<jmx_eb:Direction type="方向" unit="８方位漢字">南西</jmx_eb:Direction>
+<jmx_eb:Radius type="半径" unit="海里" description="１６００海里">1600</jmx_eb:Radius>
+</jmx_eb:Axis>
+<jmx_eb:Axis>
+<jmx_eb:Direction type="方向" unit="８方位漢字">北東</jmx_eb:Direction>
+<jmx_eb:Radius type="半径" unit="海里" description="２００海里">200</jmx_eb:Radius>
+</jmx_eb:Axis>
+</jmx_eb:Axes>
+</jmx_eb:Circle>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>海上強風警報</Name>
+<Code>21</Code>
+</Kind>
+<Areas codeType="全般海上海域名">
+<Area>
+<Name>低気圧</Name>
+<jmx_eb:Circle type="影響範囲">
+<jmx_eb:BasePoint type="実況位置（度）" description="北緯４０度東経１３３度">+40+133/</jmx_eb:BasePoint>
+</jmx_eb:Circle>
+<jmx_eb:Circle type="影響範囲">
+<jmx_eb:BasePoint type="２４時間後位置（度）"/>
+<jmx_eb:Axes>
+<jmx_eb:Axis>
+<jmx_eb:Direction type="方向" unit="８方位漢字">南西</jmx_eb:Direction>
+<jmx_eb:Radius type="半径" unit="海里" description="９００海里">900</jmx_eb:Radius>
+</jmx_eb:Axis>
+<jmx_eb:Axis>
+<jmx_eb:Direction type="方向" unit="８方位漢字">北東</jmx_eb:Direction>
+<jmx_eb:Radius type="半径" unit="海里" description="４００海里">400</jmx_eb:Radius>
+</jmx_eb:Axis>
+</jmx_eb:Axes>
+</jmx_eb:Circle>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>海上濃霧警報</Name>
+<Code>11</Code>
+</Kind>
+<Areas codeType="全般海上海域名">
+<Area>
+<Name>日本海</Name>
+<Code>9010</Code>
+</Area>
+<Area>
+<Name>黄海</Name>
+<Code>9030</Code>
+</Area>
+<Area>
+<Name>東シナ海</Name>
+<Code>9040</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>海上濃霧警報</Name>
+<Code>11</Code>
+</Kind>
+<Areas codeType="全般海上海域名">
+<Area>
+<Name>緯度経度領域</Name>
+<jmx_eb:Polygon type="位置（度）" description="北緯４０度東経１４３度、北緯４２度東経１４３度、北緯４６度東経１５０度、北緯４４度東経１５８度、北緯４０度東経１５６度、北緯３８度東経１５０度、北緯４０度東経１４３度">+40+143/+42+143/+46+150/+44+158/+40+156/+38+150/+40+143/</jmx_eb:Polygon>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>海上着氷警報</Name>
+<Code>10</Code>
+</Kind>
+<Areas codeType="全般海上海域名">
+<Area>
+<Name>オホーツク海</Name>
+<Code>9050</Code>
+</Area>
+<Area>
+<Name>日本海</Name>
+<Code>9010</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>海上着氷警報</Name>
+<Code>10</Code>
+</Kind>
+<Areas codeType="全般海上海域名">
+<Area>
+<Name>カムチャツカの東</Name>
+<Code>9210</Code>
+</Area>
+</Areas>
+</Item>
+</Information>
+</Headline>
+</Head>
+<Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/meteorology1/" xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/">
+<Notice>警報は６時間毎に更新します。</Notice>
+<MeteorologicalInfos type="全般海上警報">
+<MeteorologicalInfo>
+<DateTime>2026-12-03T03:00:00+09:00</DateTime>
+<Item>
+<Kind>
+<Name>海上強風警報</Name>
+<Code>21</Code>
+<ClassName>じょう乱</ClassName>
+<Property>
+<Type>風</Type>
+<WindPart>
+<jmx_eb:WindSpeed type="最大風速" unit="ノット" description="最大風速４５ノット">45</jmx_eb:WindSpeed>
+</WindPart>
+<WarningAreaPart type="強風域">
+<jmx_eb:WindSpeed type="風速" unit="ノット" condition="以上" description="３０ノット以上">30</jmx_eb:WindSpeed>
+<jmx_eb:Circle>
+<jmx_eb:Axes>
+<jmx_eb:Axis>
+<jmx_eb:Direction type="方向" unit="８方位漢字">南西</jmx_eb:Direction>
+<jmx_eb:Radius type="半径" unit="海里" description="１６００海里">1600</jmx_eb:Radius>
+</jmx_eb:Axis>
+<jmx_eb:Axis>
+<jmx_eb:Direction type="方向" unit="８方位漢字">北東</jmx_eb:Direction>
+<jmx_eb:Radius type="半径" unit="海里" description="２００海里">200</jmx_eb:Radius>
+</jmx_eb:Axis>
+</jmx_eb:Axes>
+</jmx_eb:Circle>
+</WarningAreaPart>
+</Property>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Becoming>
+<TimeModifier>今後２４時間以内は</TimeModifier>
+<jmx_eb:WindSpeed type="最大風速" unit="ノット" condition="以上" description="最大風速３４ノット以上">34</jmx_eb:WindSpeed>
+</Becoming>
+</WindPart>
+<WarningAreaPart type="強風域">
+<jmx_eb:WindSpeed type="風速" unit="ノット" condition="以上" description="３０ノット以上">30</jmx_eb:WindSpeed>
+<jmx_eb:Circle>
+<jmx_eb:Axes>
+<jmx_eb:Axis>
+<jmx_eb:Direction type="方向" unit="８方位漢字">南西</jmx_eb:Direction>
+<jmx_eb:Radius type="半径" unit="海里" description="１６００海里">1600</jmx_eb:Radius>
+</jmx_eb:Axis>
+<jmx_eb:Axis>
+<jmx_eb:Direction type="方向" unit="８方位漢字">北東</jmx_eb:Direction>
+<jmx_eb:Radius type="半径" unit="海里" description="２００海里">200</jmx_eb:Radius>
+</jmx_eb:Axis>
+</jmx_eb:Axes>
+</jmx_eb:Circle>
+</WarningAreaPart>
+</Property>
+</Kind>
+<Kind>
+<Condition>発達した</Condition>
+<DateTime type="実況">2026-12-03T03:00:00+09:00</DateTime>
+<Property>
+<Type>低気圧</Type>
+<CenterPart>
+<jmx_eb:Coordinate type="中心位置（度）" description="北緯６０度西経１７６度">+60-176/</jmx_eb:Coordinate>
+<Location>ベーリング海</Location>
+<jmx_eb:Direction type="移動方向" unit="１６方位漢字" description="西南西">西南西</jmx_eb:Direction>
+<jmx_eb:Speed type="移動速度" unit="ノット" description="１０ノット">10</jmx_eb:Speed>
+<jmx_eb:Pressure type="中心気圧" unit="hPa" description="中心気圧９６２ヘクトパスカル">962</jmx_eb:Pressure>
+</CenterPart>
+</Property>
+</Kind>
+<Area>
+<Name>低気圧</Name>
+<jmx_eb:Circle type="影響範囲">
+<jmx_eb:BasePoint type="実況位置（度）" description="北緯６０度西経１７６度">+60-176/</jmx_eb:BasePoint>
+<jmx_eb:Axes>
+<jmx_eb:Axis>
+<jmx_eb:Direction type="方向" unit="８方位漢字">南西</jmx_eb:Direction>
+<jmx_eb:Radius type="半径" unit="海里" description="１６００海里">1600</jmx_eb:Radius>
+</jmx_eb:Axis>
+<jmx_eb:Axis>
+<jmx_eb:Direction type="方向" unit="８方位漢字">北東</jmx_eb:Direction>
+<jmx_eb:Radius type="半径" unit="海里" description="２００海里">200</jmx_eb:Radius>
+</jmx_eb:Axis>
+</jmx_eb:Axes>
+</jmx_eb:Circle>
+<jmx_eb:Circle type="影響範囲">
+<jmx_eb:BasePoint type="２４時間後位置（度）"/>
+<jmx_eb:Axes>
+<jmx_eb:Axis>
+<jmx_eb:Direction type="方向" unit="８方位漢字">南西</jmx_eb:Direction>
+<jmx_eb:Radius type="半径" unit="海里" description="１６００海里">1600</jmx_eb:Radius>
+</jmx_eb:Axis>
+<jmx_eb:Axis>
+<jmx_eb:Direction type="方向" unit="８方位漢字">北東</jmx_eb:Direction>
+<jmx_eb:Radius type="半径" unit="海里" description="２００海里">200</jmx_eb:Radius>
+</jmx_eb:Axis>
+</jmx_eb:Axes>
+</jmx_eb:Circle>
+</Area>
+</Item>
+</MeteorologicalInfo>
+</MeteorologicalInfos>
+<MeteorologicalInfos type="全般海上警報">
+<MeteorologicalInfo>
+<DateTime>2026-12-03T03:00:00+09:00</DateTime>
+<Item>
+<Kind>
+<Name>海上強風警報</Name>
+<Code>21</Code>
+<ClassName>じょう乱</ClassName>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Becoming>
+<TimeModifier>今後２４時間以内に</TimeModifier>
+<jmx_eb:WindSpeed type="最大風速" unit="ノット" description="最大風速４０ノット">40</jmx_eb:WindSpeed>
+</Becoming>
+</WindPart>
+<WarningAreaPart type="強風域">
+<jmx_eb:WindSpeed type="風速" unit="ノット" condition="以上" description="３０ノット以上">30</jmx_eb:WindSpeed>
+<jmx_eb:Circle>
+<jmx_eb:Axes>
+<jmx_eb:Axis>
+<jmx_eb:Direction type="方向" unit="８方位漢字">南西</jmx_eb:Direction>
+<jmx_eb:Radius type="半径" unit="海里" description="９００海里">900</jmx_eb:Radius>
+</jmx_eb:Axis>
+<jmx_eb:Axis>
+<jmx_eb:Direction type="方向" unit="８方位漢字">北東</jmx_eb:Direction>
+<jmx_eb:Radius type="半径" unit="海里" description="４００海里">400</jmx_eb:Radius>
+</jmx_eb:Axis>
+</jmx_eb:Axes>
+</jmx_eb:Circle>
+</WarningAreaPart>
+</Property>
+</Kind>
+<Kind>
+<Condition>発達中</Condition>
+<DateTime type="実況">2026-12-03T03:00:00+09:00</DateTime>
+<Property>
+<Type>低気圧</Type>
+<CenterPart>
+<jmx_eb:Coordinate type="中心位置（度）" description="北緯４０度東経１３３度">+40+133/</jmx_eb:Coordinate>
+<Location>日本海</Location>
+<jmx_eb:Direction type="移動方向" unit="１６方位漢字" description="東">東</jmx_eb:Direction>
+<jmx_eb:Speed type="移動速度" unit="ノット" description="１０ノット">10</jmx_eb:Speed>
+<jmx_eb:Pressure type="中心気圧" unit="hPa" description="中心気圧１０１８ヘクトパスカル">1018</jmx_eb:Pressure>
+</CenterPart>
+</Property>
+</Kind>
+<Area>
+<Name>低気圧</Name>
+<jmx_eb:Circle type="影響範囲">
+<jmx_eb:BasePoint type="実況位置（度）" description="北緯４０度東経１３３度">+40+133/</jmx_eb:BasePoint>
+</jmx_eb:Circle>
+<jmx_eb:Circle type="影響範囲">
+<jmx_eb:BasePoint type="２４時間後位置（度）"/>
+<jmx_eb:Axes>
+<jmx_eb:Axis>
+<jmx_eb:Direction type="方向" unit="８方位漢字">南西</jmx_eb:Direction>
+<jmx_eb:Radius type="半径" unit="海里" description="９００海里">900</jmx_eb:Radius>
+</jmx_eb:Axis>
+<jmx_eb:Axis>
+<jmx_eb:Direction type="方向" unit="８方位漢字">北東</jmx_eb:Direction>
+<jmx_eb:Radius type="半径" unit="海里" description="４００海里">400</jmx_eb:Radius>
+</jmx_eb:Axis>
+</jmx_eb:Axes>
+</jmx_eb:Circle>
+</Area>
+</Item>
+</MeteorologicalInfo>
+</MeteorologicalInfos>
+<MeteorologicalInfos type="全般海上警報">
+<MeteorologicalInfo>
+<DateTime>2026-12-03T03:00:00+09:00</DateTime>
+<Item>
+<Kind>
+<Name>海上濃霧警報</Name>
+<Code>11</Code>
+<ClassName>領域</ClassName>
+</Kind>
+<Kind>
+<Property>
+<Type>濃霧</Type>
+<Text>所々濃い霧のため見通しが悪くなっている</Text>
+</Property>
+</Kind>
+<Area>
+<Name>日本海</Name>
+<Code>9010</Code>
+</Area>
+</Item>
+</MeteorologicalInfo>
+<MeteorologicalInfo>
+<DateTime>2026-12-03T03:00:00+09:00</DateTime>
+<Item>
+<Kind>
+<Name>海上濃霧警報</Name>
+<Code>11</Code>
+<ClassName>領域</ClassName>
+</Kind>
+<Kind>
+<Property>
+<Type>濃霧</Type>
+<Text>所々濃い霧のため見通しが悪くなっている</Text>
+</Property>
+</Kind>
+<Area>
+<Name>黄海</Name>
+<Code>9030</Code>
+</Area>
+</Item>
+</MeteorologicalInfo>
+<MeteorologicalInfo>
+<DateTime>2026-12-03T03:00:00+09:00</DateTime>
+<Item>
+<Kind>
+<Name>海上濃霧警報</Name>
+<Code>11</Code>
+<ClassName>領域</ClassName>
+</Kind>
+<Kind>
+<Property>
+<Type>濃霧</Type>
+<Text>所々濃い霧のため見通しが悪くなっている</Text>
+</Property>
+</Kind>
+<Area>
+<Name>東シナ海</Name>
+<Code>9040</Code>
+</Area>
+</Item>
+</MeteorologicalInfo>
+</MeteorologicalInfos>
+<MeteorologicalInfos type="全般海上警報">
+<MeteorologicalInfo>
+<DateTime>2026-12-03T03:00:00+09:00</DateTime>
+<Item>
+<Kind>
+<Name>海上濃霧警報</Name>
+<Code>11</Code>
+<ClassName>緯度経度領域</ClassName>
+</Kind>
+<Kind>
+<Property>
+<Type>濃霧</Type>
+<Text>所々濃い霧のため見通しが悪くなっている</Text>
+</Property>
+</Kind>
+<Area>
+<Name>緯度経度領域</Name>
+<jmx_eb:Polygon type="位置（度）" description="北緯４０度東経１４３度、北緯４２度東経１４３度、北緯４６度東経１５０度、北緯４４度東経１５８度、北緯４０度東経１５６度、北緯３８度東経１５０度、北緯４０度東経１４３度">+40+143/+42+143/+46+150/+44+158/+40+156/+38+150/+40+143/</jmx_eb:Polygon>
+</Area>
+</Item>
+</MeteorologicalInfo>
+</MeteorologicalInfos>
+<MeteorologicalInfos type="全般海上警報">
+<MeteorologicalInfo>
+<DateTime>2026-12-03T03:00:00+09:00</DateTime>
+<Item>
+<Kind>
+<Name>海上着氷警報</Name>
+<Code>10</Code>
+<ClassName>領域</ClassName>
+</Kind>
+<Kind>
+<Property>
+<Type>着氷</Type>
+<Text>並の着氷となるおそれがある</Text>
+</Property>
+</Kind>
+<Area>
+<Name>オホーツク海</Name>
+<Code>9050</Code>
+</Area>
+</Item>
+</MeteorologicalInfo>
+<MeteorologicalInfo>
+<DateTime>2026-12-03T03:00:00+09:00</DateTime>
+<Item>
+<Kind>
+<Name>海上着氷警報</Name>
+<Code>10</Code>
+<ClassName>領域</ClassName>
+</Kind>
+<Kind>
+<Property>
+<Type>着氷</Type>
+<Text>並の着氷となるおそれがある</Text>
+</Property>
+</Kind>
+<Area>
+<Name>日本海</Name>
+<Code>9010</Code>
+</Area>
+</Item>
+</MeteorologicalInfo>
+</MeteorologicalInfos>
+<MeteorologicalInfos type="全般海上警報">
+<MeteorologicalInfo>
+<DateTime>2026-12-03T03:00:00+09:00</DateTime>
+<Item>
+<Kind>
+<Name>海上着氷警報</Name>
+<Code>10</Code>
+<ClassName>領域</ClassName>
+</Kind>
+<Kind>
+<Property>
+<Type>着氷</Type>
+<Text>弱い着氷となるおそれがある</Text>
+</Property>
+</Kind>
+<Area>
+<Name>カムチャツカの東</Name>
+<Code>9210</Code>
+</Area>
+</Item>
+</MeteorologicalInfo>
+</MeteorologicalInfos>
+<MeteorologicalInfos type="概況">
+<MeteorologicalInfo>
+<DateTime>2026-12-03T03:00:00+09:00</DateTime>
+<Item>
+<Kind>
+<ClassName>気圧系</ClassName>
+<Property>
+<Type>低気圧</Type>
+<CenterPart>
+<jmx_eb:Coordinate type="中心位置（度）" description="北緯３６度東経１４２度">+36+142/</jmx_eb:Coordinate>
+<jmx_eb:Direction type="移動方向" unit="１６方位漢字" description="北東">北東</jmx_eb:Direction>
+<jmx_eb:Speed type="移動速度" unit="ノット" description="１０ノット">10</jmx_eb:Speed>
+<jmx_eb:Pressure type="中心気圧" unit="hPa" description="中心気圧１０２４ヘクトパスカル">1024</jmx_eb:Pressure>
+</CenterPart>
+</Property>
+</Kind>
+<Area>
+<Name>低気圧</Name>
+<jmx_eb:Coordinate type="中心位置（度）" description="北緯３６度東経１４２度">+36+142/</jmx_eb:Coordinate>
+</Area>
+</Item>
+</MeteorologicalInfo>
+</MeteorologicalInfos>
+<MeteorologicalInfos type="概況">
+<MeteorologicalInfo>
+<DateTime>2026-12-03T03:00:00+09:00</DateTime>
+<Item>
+<Kind>
+<ClassName>気圧系</ClassName>
+<Property>
+<Type>低圧部</Type>
+<CenterPart>
+<jmx_eb:Coordinate type="中心位置（度）" description="北緯５度東経１２８度">+05+128/</jmx_eb:Coordinate>
+<jmx_eb:Direction type="移動方向" unit="１６方位漢字" description="西北西">西北西</jmx_eb:Direction>
+<jmx_eb:Speed type="移動速度" unit="ノット" condition="ゆっくり" description="ゆっくり"/>
+<jmx_eb:Pressure type="中心気圧" unit="hPa" description="中心気圧１０１０ヘクトパスカル">1010</jmx_eb:Pressure>
+</CenterPart>
+</Property>
+</Kind>
+<Area>
+<Name>低圧部</Name>
+<jmx_eb:Coordinate type="中心位置（度）" condition="付近" description="北緯５度東経１２８度付近">+05+128/</jmx_eb:Coordinate>
+</Area>
+</Item>
+</MeteorologicalInfo>
+</MeteorologicalInfos>
+<MeteorologicalInfos type="概況">
+<MeteorologicalInfo>
+<DateTime>2026-12-03T03:00:00+09:00</DateTime>
+<Item>
+<Kind>
+<ClassName>気圧系</ClassName>
+<Property>
+<Type>高気圧</Type>
+<CenterPart>
+<jmx_eb:Coordinate type="中心位置（度）" description="北緯４４度東経１１３度">+44+113/</jmx_eb:Coordinate>
+<jmx_eb:Direction type="移動方向" unit="１６方位漢字" description="南東">南東</jmx_eb:Direction>
+<jmx_eb:Speed type="移動速度" unit="ノット" description="２５ノット">25</jmx_eb:Speed>
+<jmx_eb:Pressure type="中心気圧" unit="hPa" description="中心気圧１０４０ヘクトパスカル">1040</jmx_eb:Pressure>
+</CenterPart>
+</Property>
+</Kind>
+<Area>
+<Name>高気圧</Name>
+<jmx_eb:Coordinate type="中心位置（度）" description="北緯４４度東経１１３度">+44+113/</jmx_eb:Coordinate>
+</Area>
+</Item>
+</MeteorologicalInfo>
+</MeteorologicalInfos>
+<MeteorologicalInfos type="概況">
+<MeteorologicalInfo>
+<DateTime>2026-12-03T03:00:00+09:00</DateTime>
+<Item>
+<Kind>
+<ClassName>気圧系</ClassName>
+<Property>
+<Type>高気圧</Type>
+<CenterPart>
+<jmx_eb:Coordinate type="中心位置（度）" description="北緯３５度東経１５３度">+35+153/</jmx_eb:Coordinate>
+<jmx_eb:Direction type="移動方向" unit="１６方位漢字" description="東">東</jmx_eb:Direction>
+<jmx_eb:Speed type="移動速度" unit="ノット" description="３０ノット">30</jmx_eb:Speed>
+<jmx_eb:Pressure type="中心気圧" unit="hPa" description="中心気圧１０２８ヘクトパスカル">1028</jmx_eb:Pressure>
+</CenterPart>
+</Property>
+</Kind>
+<Area>
+<Name>高気圧</Name>
+<jmx_eb:Coordinate type="中心位置（度）" description="北緯３５度東経１５３度">+35+153/</jmx_eb:Coordinate>
+</Area>
+</Item>
+</MeteorologicalInfo>
+</MeteorologicalInfos>
+<MeteorologicalInfos type="概況">
+<MeteorologicalInfo>
+<DateTime>2026-12-03T03:00:00+09:00</DateTime>
+<Item>
+<Kind>
+<ClassName>前線</ClassName>
+<Property>
+<Type>寒冷前線</Type>
+</Property>
+</Kind>
+<Area>
+<Name>前線</Name>
+<jmx_eb:Line type="位置（度）" description="北緯３７度東経１８０度、北緯３５度東経１７６度、北緯３３度東経１７１度">+37+180/+35+176/+33+171/</jmx_eb:Line>
+</Area>
+</Item>
+</MeteorologicalInfo>
+</MeteorologicalInfos>
+<MeteorologicalInfos type="概況">
+<MeteorologicalInfo>
+<DateTime>2026-12-03T03:00:00+09:00</DateTime>
+<Item>
+<Kind>
+<ClassName>前線</ClassName>
+<Property>
+<Type>停滞前線</Type>
+</Property>
+</Kind>
+<Area>
+<Name>前線</Name>
+<jmx_eb:Line type="位置（度）" description="北緯２４度東経１２７度、北緯２６度東経１３０度、北緯２８度東経１３１度、北緯２８度東経１３５度、北緯２７度東経１３７度">+24+127/+26+130/+28+131/+28+135/+27+137/</jmx_eb:Line>
+</Area>
+</Item>
+</MeteorologicalInfo>
+</MeteorologicalInfos>
+<MeteorologicalInfos type="全般海上予報">
+<MeteorologicalInfo>
+<DateTime>2026-12-03T03:00:00+09:00</DateTime>
+<Duration>PT24H</Duration>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>北  ４０ノット（２０メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">北</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="４０ノット">40</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="２０メートル">20</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>４メートル</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" description="４メートル">4</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>オホーツク海</Name>
+<Code>9050</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>北西  ３５ノット（１８メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">北西</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="３５ノット">35</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="１８メートル">18</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>３メートル</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" description="３メートル">3</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>日本海</Name>
+<Code>9010</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>北  ３０ノット（１５メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">北</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="３０ノット">30</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="１５メートル">15</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>２メートル</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" description="２メートル">2</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>ボッ海</Name>
+<Code>9020</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>北  ３０ノット（１５メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">北</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="３０ノット">30</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="１５メートル">15</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>２メートル</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" description="２メートル">2</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>黄海</Name>
+<Code>9030</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>北  ３０ノット（１５メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">北</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="３０ノット">30</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="１５メートル">15</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>３メートル</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" description="３メートル">3</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>東シナ海</Name>
+<Code>9040</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>北東  ３０ノット（１５メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">北東</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="３０ノット">30</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="１５メートル">15</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>２メートル</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" description="２メートル">2</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>南シナ海</Name>
+<Code>9070</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>北東  １５ノット（８メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">北東</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="１５ノット">15</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="８メートル">8</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>１メートル</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" description="１メートル">1</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>トンキン湾</Name>
+<Code>9150</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>西  ４５ノット（２３メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">西</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="４５ノット">45</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="２３メートル">23</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>５メートル  やや高いうねりを伴う</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" condition="やや高いうねりを伴う" description="５メートル">5</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>千島近海</Name>
+<Code>9160</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>西  ４５ノット（２３メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">西</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="４５ノット">45</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="２３メートル">23</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>７メートル  高いうねりを伴う</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" condition="高いうねりを伴う" description="７メートル">7</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>千島の東</Name>
+<Code>9170</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>北西  ４０ノット（２０メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">北西</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="４０ノット">40</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="２０メートル">20</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>４メートル</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" description="４メートル">4</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>日本の東</Name>
+<Code>9080</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>西  ４５ノット（２３メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">西</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="４５ノット">45</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="２３メートル">23</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>８メートル  高いうねりを伴う</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" condition="高いうねりを伴う" description="８メートル">8</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>日本のはるか東</Name>
+<Code>9090</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>北西  ４０ノット（２０メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">北西</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="４０ノット">40</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="２０メートル">20</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>３メートル</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" description="３メートル">3</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>日本の南</Name>
+<Code>9100</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>東  ２５ノット（１３メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">東</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="２５ノット">25</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="１３メートル">13</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>３メートル</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" description="３メートル">3</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>沖縄の南</Name>
+<Code>9120</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>南西  ３０ノット（１５メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">南西</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="３０ノット">30</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="１５メートル">15</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>３メートル</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" description="３メートル">3</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>小笠原諸島</Name>
+<Code>9330</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>南西  ３０ノット（１５メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">南西</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="３０ノット">30</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="１５メートル">15</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>３メートル  やや高いうねりを伴う</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" condition="やや高いうねりを伴う" description="３メートル">3</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>南鳥島</Name>
+<Code>9320</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>東  ２０ノット（１０メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">東</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="２０ノット">20</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="１０メートル">10</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>３メートル</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" description="３メートル">3</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>フィリピンの東</Name>
+<Code>9220</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>東  ２０ノット（１０メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">東</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="２０ノット">20</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="１０メートル">10</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>３メートル</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" description="３メートル">3</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>ミンダナオ島の東</Name>
+<Code>9230</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>北  １５ノット（８メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">北</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="１５ノット">15</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="８メートル">8</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>２メートル</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" description="２メートル">2</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>セレベス海</Name>
+<Code>9240</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>北東  ２０ノット（１０メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">北東</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="２０ノット">20</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="１０メートル">10</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>１メートル</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" description="１メートル">1</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>スル海</Name>
+<Code>9250</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>東  ２０ノット（１０メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">東</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="２０ノット">20</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="１０メートル">10</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>３メートル</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" description="３メートル">3</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>マリアナ諸島</Name>
+<Code>9300</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>東  ２０ノット（１０メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">東</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="２０ノット">20</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="１０メートル">10</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>３メートル  やや高いうねりを伴う</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" condition="やや高いうねりを伴う" description="３メートル">3</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>カロリン諸島</Name>
+<Code>9310</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>東  ２０ノット（１０メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">東</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="２０ノット">20</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="１０メートル">10</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>３メートル</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" description="３メートル">3</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>トラック諸島</Name>
+<Code>9270</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>北東  ３０ノット（１５メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">北東</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="３０ノット">30</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="１５メートル">15</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>４メートル  やや高いうねりを伴う</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" condition="やや高いうねりを伴う" description="４メートル">4</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>ウェーク島</Name>
+<Code>9290</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>東  ２５ノット（１３メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">東</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="２５ノット">25</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="１３メートル">13</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>４メートル  やや高いうねりを伴う</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" condition="やや高いうねりを伴う" description="４メートル">4</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>マーシャル諸島</Name>
+<Code>9260</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>北西  ２５ノット（１３メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">北西</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="２５ノット">25</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="１３メートル">13</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>５メートル  高いうねりを伴う</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" condition="高いうねりを伴う" description="５メートル">5</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>ミッドウェー諸島</Name>
+<Code>9280</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>西  ４５ノット（２３メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">西</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="４５ノット">45</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="２３メートル">23</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>８メートル  高いうねりを伴う</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" condition="高いうねりを伴う" description="８メートル">8</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>アリューシャンの南</Name>
+<Code>9200</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>西  ４０ノット（２０メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">西</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="４０ノット">40</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="２０メートル">20</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>７メートル  高いうねりを伴う</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" condition="高いうねりを伴う" description="７メートル">7</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>アリューシャン近海</Name>
+<Code>9190</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>西  ３５ノット（１８メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">西</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="３５ノット">35</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="１８メートル">18</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>５メートル  高いうねりを伴う</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" condition="高いうねりを伴う" description="５メートル">5</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>カムチャツカの東</Name>
+<Code>9210</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>風</Type>
+<WindPart>
+<Sentence>北  ４０ノット（２０メートル）</Sentence>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字">北</jmx_eb:WindDirection>
+<jmx_eb:WindSpeed type="風速" unit="ノット" description="４０ノット">40</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="風速" unit="m/s" description="２０メートル">20</jmx_eb:WindSpeed>
+</Base>
+</WindPart>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Sentence>５メートル  高いうねりを伴う</Sentence>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" condition="高いうねりを伴う" description="５メートル">5</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Area>
+<Name>ベーリング海</Name>
+<Code>9060</Code>
+</Area>
+</Item>
+</MeteorologicalInfo>
+</MeteorologicalInfos>
+</Body>
+</Report>

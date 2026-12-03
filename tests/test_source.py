@@ -259,5 +259,61 @@ class SucceedEmptyGuardTest(unittest.TestCase):
         self.assertEqual(source.seen_count, 0)
 
 
+# ------------------------------------------
+# 🚢🌤️ その他・定時フィードの新種別 (v0.2.0、Node 版の鏡像)
+# ------------------------------------------
+class NewKindsPollTest(unittest.TestCase):
+    def test_その他定時フィードの新種別が変換されvpzu52は取得しない(self):
+        other_url = "https://www.data.jma.go.jp/developer/xml/feed/other.xml"
+        regular_url = "https://www.data.jma.go.jp/developer/xml/feed/regular.xml"
+        zu54 = "https://www.data.jma.go.jp/developer/xml/data/20261202202501_0_VPZU54_010000.xml"
+        zu52 = "https://www.data.jma.go.jp/developer/xml/data/20261202202501_0_VPZU52_010000.xml"
+        cy51 = "https://www.data.jma.go.jp/developer/xml/data/20261202211006_0_VPCY51_420000.xml"
+        fd51 = "https://www.data.jma.go.jp/developer/xml/data/20261203014005_0_VPFD51_013000.xml"
+        fd60 = "https://www.data.jma.go.jp/developer/xml/data/20261203014115_0_VPFD60_015000.xml"
+        fd61 = "https://www.data.jma.go.jp/developer/xml/data/20261203014115_0_VPFD61_015000.xml"
+        bodies = {
+            zu54: "jma-xml-vpzu54-marine-warning.xml",
+            cy51: "jma-xml-vpcy51-marine-forecast.xml",
+            fd51: "jma-xml-vpfd51-forecast.xml",
+            fd60: "jma-xml-vpfd60-outlook-possibility.xml",
+            fd61: "jma-xml-vpfd61-outlook-possibility.xml",
+        }
+        fetched: list = []
+
+        def feed_of(urls: list) -> str:
+            entries = "".join(
+                f'<entry><title>電文</title><id>{u}</id><updated>2026-12-03T02:00:00Z</updated><link href="{u}"/></entry>'
+                for u in urls
+            )
+            return f'<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom">{entries}</feed>'
+
+        def fetch(url: str) -> str:
+            if url == other_url:
+                return feed_of([zu54, zu52, cy51])
+            if url == regular_url:
+                return feed_of([fd51, fd60, fd61])
+            fetched.append(url)
+            name = bodies.get(url)
+            if name is None:
+                raise ValueError(f"unexpected fetch: {url}")
+            return fixture_text(name)
+
+        source = JmaXmlSource(fetch_text=fetch)
+        other = source.poll_feed(other_url)
+        self.assertEqual([d.kind for d in other.drafts], ["marine-warning", "marine-forecast"])
+        self.assertEqual(len(other.failures), 0)
+        # 📌 VPZU52 (旧書式の並行配信) は分類で対象外のため本文を
+        # 取得しない (fetched_entries は対象コードの2件だけ)
+        self.assertEqual(other.fetched_entries, 2)
+        self.assertNotIn(zu52, fetched)
+        regular = source.poll_feed(regular_url)
+        self.assertEqual([d.kind for d in regular.drafts], ["forecast", "outlook", "outlook"])
+        # 📌 VPFD60 / VPFD61 は同官署・同時刻でも別イベントになる
+        outlook_keys = [d.key for d in regular.drafts if d.kind == "outlook"]
+        self.assertEqual(len(set(outlook_keys)), 2)
+        self.assertEqual(source.seen_count, 5)
+
+
 if __name__ == "__main__":
     unittest.main()
