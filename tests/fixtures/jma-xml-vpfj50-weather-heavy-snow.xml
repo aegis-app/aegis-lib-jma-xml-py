@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  🧪 フィクスチャ: 大雪に関する気象情報 VPFJ50 (随時フィード想定)
+  ⚠️ 合成電文 (実電文ではない): 府県気象情報 VPFJ50 の実フィクスチャ
+  (jma-xml-vpfj50-weather.xml) の Control / Head / Body 構成を土台に、
+  標題・見出し・本文を差し替えて作成した。
+-->
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx_add="http://xml.kishou.go.jp/jmaxml1/addition1/">
+<Control>
+<Title>府県気象情報</Title>
+<DateTime>2026-12-01T08:00:00Z</DateTime>
+<Status>通常</Status>
+<EditorialOffice>札幌管区気象台</EditorialOffice>
+<PublishingOffice>札幌管区気象台</PublishingOffice>
+</Control>
+<Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+<Title>大雪に関する石狩・空知・後志地方気象情報</Title>
+<ReportDateTime>2026-12-01T17:00:00+09:00</ReportDateTime>
+<TargetDateTime>2026-12-01T17:00:00+09:00</TargetDateTime>
+<EventID>FJPWB260101</EventID>
+<InfoType>発表</InfoType>
+<Serial>1</Serial>
+<InfoKind>同一現象用平文情報</InfoKind>
+<InfoKindVersion>1.0_0</InfoKindVersion>
+<Headline>
+<Text>石狩・空知・後志地方では、２日にかけて大雪による交通障害に警戒してください。</Text>
+</Headline>
+</Head>
+<Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/meteorology1/">
+<Notice/>
+<Comment>
+<Text type="本文">［気象概況］
+北海道付近は強い冬型の気圧配置となっています。
+
+［防災事項］
+大雪による交通障害や、なだれに警戒してください。</Text>
+</Comment>
+</Body>
+</Report>

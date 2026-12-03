@@ -1,0 +1,27 @@
+{
+ "officeCode": "013000",
+ "reportDatetime": "2026-11-30T03:31:00+09:00",
+ "drafts": [
+  {
+   "kind": "warning",
+   "key": "warning:013000:013010",
+   "officeCode": "013000",
+   "prefName": "北海道",
+   "areaCode": "013010",
+   "areaName": "網走地方",
+   "reportDatetime": "2026-11-30T03:31:00+09:00",
+   "headline": "網走地方では、高波に注意してください。",
+   "warnings": [
+    {
+     "code": "16",
+     "name": "波浪注意報",
+     "status": "継続",
+     "severity": 2
+    }
+   ],
+   "maxSeverity": 2,
+   "time": "2026-11-30T03:31:00+09:00",
+   "released": false
+  }
+ ]
+}

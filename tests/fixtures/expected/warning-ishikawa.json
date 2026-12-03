@@ -1,0 +1,78 @@
+{
+ "officeCode": "170000",
+ "reportDatetime": "2026-11-24T09:12:00+09:00",
+ "drafts": [
+  {
+   "kind": "warning",
+   "key": "warning:170000:170010",
+   "officeCode": "170000",
+   "prefName": "石川県",
+   "areaCode": "170010",
+   "areaName": "加賀",
+   "reportDatetime": "2026-11-24T09:12:00+09:00",
+   "headline": "能登では、高波に警戒してください。",
+   "warnings": [
+    {
+     "code": "15",
+     "name": "強風注意報",
+     "status": "継続",
+     "severity": 2
+    },
+    {
+     "code": "16",
+     "name": "波浪注意報",
+     "status": "継続",
+     "severity": 2
+    },
+    {
+     "code": "14",
+     "name": "雷注意報",
+     "status": "継続",
+     "severity": 2
+    }
+   ],
+   "maxSeverity": 2,
+   "time": "2026-11-24T09:12:00+09:00",
+   "released": false
+  },
+  {
+   "kind": "warning",
+   "key": "warning:170000:170020",
+   "officeCode": "170000",
+   "prefName": "石川県",
+   "areaCode": "170020",
+   "areaName": "能登",
+   "reportDatetime": "2026-11-24T09:12:00+09:00",
+   "headline": "能登では、高波に警戒してください。",
+   "warnings": [
+    {
+     "code": "07",
+     "name": "波浪警報",
+     "status": "継続",
+     "severity": 3
+    },
+    {
+     "code": "10",
+     "name": "大雨注意報",
+     "status": "継続",
+     "severity": 2
+    },
+    {
+     "code": "15",
+     "name": "強風注意報",
+     "status": "継続",
+     "severity": 2
+    },
+    {
+     "code": "14",
+     "name": "雷注意報",
+     "status": "継続",
+     "severity": 2
+    }
+   ],
+   "maxSeverity": 3,
+   "time": "2026-11-24T09:12:00+09:00",
+   "released": false
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "officeCode": "050000",
+ "reportDatetime": "2026-11-30T09:37:00+09:00",
+ "drafts": [
+  {
+   "kind": "warning",
+   "key": "warning:050000:050010",
+   "officeCode": "050000",
+   "prefName": "秋田県",
+   "areaCode": "050010",
+   "areaName": "沿岸",
+   "reportDatetime": "2026-11-30T09:37:00+09:00",
+   "headline": "沿岸では、土砂災害や低い土地の浸水、強風に注意してください。秋田県では、高波や落雷に注意してください。",
+   "warnings": [
+    {
+     "code": "10",
+     "name": "大雨注意報",
+     "status": "継続",
+     "severity": 2
+    },
+    {
+     "code": "15",
+     "name": "強風注意報",
+     "status": "継続",
+     "severity": 2
+    },
+    {
+     "code": "16",
+     "name": "波浪注意報",
+     "status": "継続",
+     "severity": 2
+    },
+    {
+     "code": "14",
+     "name": "雷注意報",
+     "status": "継続",
+     "severity": 2
+    }
+   ],
+   "maxSeverity": 2,
+   "time": "2026-11-30T09:37:00+09:00",
+   "released": false
+  },
+  {
+   "kind": "warning",
+   "key": "warning:050000:050020",
+   "officeCode": "050000",
+   "prefName": "秋田県",
+   "areaCode": "050020",
+   "areaName": "内陸",
+   "reportDatetime": "2026-11-30T09:37:00+09:00",
+   "headline": "沿岸では、土砂災害や低い土地の浸水、強風に注意してください。秋田県では、高波や落雷に注意してください。",
+   "warnings": [
+    {
+     "code": "14",
+     "name": "雷注意報",
+     "status": "継続",
+     "severity": 2
+    }
+   ],
+   "maxSeverity": 2,
+   "time": "2026-11-30T09:37:00+09:00",
+   "released": false
+  }
+ ]
+}

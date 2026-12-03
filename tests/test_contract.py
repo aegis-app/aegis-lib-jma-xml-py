@@ -1,0 +1,143 @@
+"""契約テスト: Node 版 aegis-lib-jma-xml との出力一致 (言語間契約)。
+
+tests/fixtures/expected/ は Node 版 (dist ビルド) の変換器を実
+フィクスチャへ通して得た出力そのもの。Python 版の出力
+(to_dict() の辞書) がこれと完全一致することを固定する。
+期待値の再生成は Node 版リポジトリで変換器をビルドし、各
+フィクスチャを変換して戻り値を JSON 化する (手順は README 参照)。
+
+📌 表現差の扱い:
+- フィールド名は Node 版と同じ camelCase (to_dict が変換する)
+- 数値は IEEE 754 倍精度で両言語とも同一に往復する。整数値は
+  Python では int / float の違いがあっても == で一致する
+- 配列の並びは文書順・挿入順とも両言語で一致させる (警報の
+  種別は Node 版と同じく重要度降順 → 名称順に整列済み)
+"""
+
+import json
+import unittest
+from pathlib import Path
+
+import _bootstrap  # noqa: F401
+from aegis_lib_jma_xml import (
+    parse_feed_entries,
+    parse_flood_telegram,
+    parse_linear_rain_telegram,
+    parse_quake_advisory_telegram,
+    parse_record_rain_telegram,
+    parse_sediment_telegram,
+    parse_tornado_telegram,
+    parse_volcano_telegram,
+    parse_warning_telegram,
+    parse_weather_info_telegram,
+)
+
+FIXTURES = Path(__file__).parent / "fixtures"
+EXPECTED = FIXTURES / "expected"
+
+
+def fixture_text(name: str) -> str:
+    return (FIXTURES / name).read_text(encoding="utf-8")
+
+
+def load_expected(name: str):
+    return json.loads((EXPECTED / name).read_text(encoding="utf-8"))
+
+
+class NodeContractTest(unittest.TestCase):
+    def test_フィードentryがnode版と完全一致する(self):
+        entries = parse_feed_entries(fixture_text("jma-xml-feed.xml"))
+        self.assertEqual([e.to_dict() for e in entries], load_expected("feed-entries.json"))
+
+    def test_洪水がnode版と完全一致する(self):
+        d = parse_flood_telegram(fixture_text("jma-xml-vxko-flood.xml"))
+        self.assertIsNotNone(d)
+        assert d is not None
+        self.assertEqual(d.to_dict(), load_expected("flood.json"))
+
+    def test_土砂がnode版と完全一致する(self):
+        s = parse_sediment_telegram(fixture_text("jma-xml-vxww50-sediment.xml"))
+        self.assertIsNotNone(s)
+        assert s is not None
+        self.assertEqual(s.to_dict(), load_expected("sediment.json"))
+        r = parse_sediment_telegram(fixture_text("jma-xml-vxww50-sediment-release.xml"))
+        self.assertIsNotNone(r)
+        assert r is not None
+        self.assertEqual(r.to_dict(), load_expected("sediment-release.json"))
+
+    def test_警報がnode版と完全一致する(self):
+        cases = [
+            ("jma-xml-vpww53-warning-ibaraki.xml", "080000", "warning-ibaraki.json"),
+            ("jma-xml-vpww53-warning-akita.xml", "050000", "warning-akita.json"),
+            ("jma-xml-vpww53-warning-release.xml", "013000", "warning-release.json"),
+            ("jma-xml-vpww53-warning-ishikawa.xml", "170000", "warning-ishikawa.json"),
+            ("jma-xml-vpww53-warning-allclear.xml", "013000", "warning-allclear.json"),
+            ("jma-xml-vpww53-warning-muroran.xml", "015000", "warning-muroran.json"),
+        ]
+        for fixture_name, office, expected_name in cases:
+            with self.subTest(fixture=fixture_name):
+                w = parse_warning_telegram(fixture_text(fixture_name), office)
+                self.assertIsNotNone(w)
+                assert w is not None
+                self.assertEqual(w.to_dict(), load_expected(expected_name))
+
+    def test_竜巻がnode版と完全一致する(self):
+        d50 = parse_tornado_telegram(fixture_text("jma-xml-vphw50-tornado.xml"), "VPHW50")
+        self.assertIsNotNone(d50)
+        assert d50 is not None
+        self.assertEqual(d50.to_dict(), load_expected("tornado-50.json"))
+        d51 = parse_tornado_telegram(fixture_text("jma-xml-vphw51-tornado.xml"), "VPHW51")
+        self.assertIsNotNone(d51)
+        assert d51 is not None
+        self.assertEqual(d51.to_dict(), load_expected("tornado-51.json"))
+
+    def test_記録的短時間大雨がnode版と完全一致する(self):
+        d = parse_record_rain_telegram(fixture_text("jma-xml-vpoa50-record-rain.xml"))
+        self.assertIsNotNone(d)
+        assert d is not None
+        self.assertEqual(d.to_dict(), load_expected("record-rain.json"))
+
+    def test_線状降水帯がnode版と完全一致する(self):
+        d = parse_linear_rain_telegram(fixture_text("jma-xml-vpfj50-linear-rain.xml"))
+        self.assertIsNotNone(d)
+        assert d is not None
+        self.assertEqual(d.to_dict(), load_expected("linear-rain.json"))
+
+    def test_気象情報がnode版と完全一致する(self):
+        cases = [
+            ("jma-xml-vpfj50-weather-heavy-rain.xml", "weather-heavy-rain.json"),
+            ("jma-xml-vpfj50-weather-heavy-snow.xml", "weather-heavy-snow.json"),
+            ("jma-xml-vpfj50-weather-typhoon.xml", "weather-typhoon.json"),
+        ]
+        for fixture_name, expected_name in cases:
+            with self.subTest(fixture=fixture_name):
+                d = parse_weather_info_telegram(fixture_text(fixture_name))
+                self.assertIsNotNone(d)
+                assert d is not None
+                self.assertEqual(d.to_dict(), load_expected(expected_name))
+
+    def test_地震解説情報がnode版と完全一致する(self):
+        d = parse_quake_advisory_telegram(
+            fixture_text("jma-xml-vyse50-quake-advisory.xml"), "VYSE50"
+        )
+        self.assertIsNotNone(d)
+        assert d is not None
+        self.assertEqual(d.to_dict(), load_expected("quake-advisory.json"))
+
+    def test_火山がnode版と完全一致する(self):
+        cases = [
+            ("jma-xml-vfvo51-volcano.xml", "VFVO51", "volcano-51.json"),
+            ("jma-xml-vfvo52-volcano.xml", "VFVO52", "volcano-52.json"),
+            ("jma-xml-vfvo53-volcano.xml", "VFVO53", "volcano-53.json"),
+            ("jma-xml-vfvo60-volcano.xml", "VFVO60", "volcano-60.json"),
+        ]
+        for fixture_name, code, expected_name in cases:
+            with self.subTest(fixture=fixture_name):
+                d = parse_volcano_telegram(fixture_text(fixture_name), code)
+                self.assertIsNotNone(d)
+                assert d is not None
+                self.assertEqual(d.to_dict(), load_expected(expected_name))
+
+
+if __name__ == "__main__":
+    unittest.main()

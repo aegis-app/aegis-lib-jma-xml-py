@@ -1,0 +1,26 @@
+{
+ "kind": "volcano",
+ "key": "volcano:桜島:推定噴煙流向報:2026-11-30T14:39:00+09:00",
+ "volcanoName": "桜島",
+ "volcanoCode": "506",
+ "lat": 31.5772,
+ "lon": 130.6588,
+ "category": "推定噴煙流向報",
+ "level": null,
+ "levelName": null,
+ "areas": [],
+ "reportDatetime": "2026-11-30T14:39:00+09:00",
+ "time": "2026-11-30T14:39:00+09:00",
+ "title": "桜島　推定噴煙流向報",
+ "headline": "",
+ "text": "噴火日時：2026年11月30日14時26分\n火口：南岳山頂火口\n噴煙の流向：東\n噴煙高度：火口上1100m",
+ "plume": {
+  "direction": "東",
+  "heightAboveCraterM": 1100
+ },
+ "eruption": {
+  "time": "2026-11-30T14:26:00+09:00",
+  "craterName": "南岳山頂火口"
+ },
+ "ashfall": null
+}

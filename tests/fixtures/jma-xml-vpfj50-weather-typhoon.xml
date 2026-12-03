@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  🧪 フィクスチャ: 台風に関する気象情報 VPFJ50 (随時フィード想定)
+  ⚠️ 合成電文 (実電文ではない): 府県気象情報 VPFJ50 の実フィクスチャ
+  (jma-xml-vpfj50-weather.xml) の Control / Head / Body 構成を土台に、
+  標題・見出し・本文を差し替えて作成した。
+-->
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx_add="http://xml.kishou.go.jp/jmaxml1/addition1/">
+<Control>
+<Title>府県気象情報</Title>
+<DateTime>2026-10-05T03:00:00Z</DateTime>
+<Status>通常</Status>
+<EditorialOffice>沖縄気象台</EditorialOffice>
+<PublishingOffice>沖縄気象台</PublishingOffice>
+</Control>
+<Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+<Title>台風第２１号に関する沖縄本島地方気象情報</Title>
+<ReportDateTime>2026-10-05T12:00:00+09:00</ReportDateTime>
+<TargetDateTime>2026-10-05T12:00:00+09:00</TargetDateTime>
+<EventID>FJPWB260088</EventID>
+<InfoType>発表</InfoType>
+<Serial>1</Serial>
+<InfoKind>同一現象用平文情報</InfoKind>
+<InfoKindVersion>1.0_0</InfoKindVersion>
+<Headline>
+<Text>沖縄本島地方では、台風第２１号の接近により、暴風や高波、大雨に警戒してください。</Text>
+</Headline>
+</Head>
+<Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/meteorology1/">
+<Notice/>
+<Comment>
+<Text type="本文">［台風の現況］
+大型で強い台風第２１号は、沖縄の南を北上しています。
+
+［防災事項］
+暴風や高波に厳重に警戒し、大雨による土砂災害に警戒してください。</Text>
+</Comment>
+</Body>
+</Report>

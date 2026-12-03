@@ -1,0 +1,23 @@
+{
+ "kind": "volcano",
+ "key": "volcano:桜島:観測報:2026-11-23T10:00:00+09:00",
+ "volcanoName": "桜島",
+ "volcanoCode": "506",
+ "lat": 31.5772,
+ "lon": 130.6588,
+ "category": "観測報",
+ "level": null,
+ "levelName": null,
+ "areas": [],
+ "reportDatetime": "2026-11-23T10:00:00+09:00",
+ "time": "2026-11-23T10:00:00+09:00",
+ "title": "火山名　桜島　噴火に関する火山観測報",
+ "headline": "火　　山：桜島\n日　　時：2026年11月23日09時54分(230054UTC)\n現　　象：噴火",
+ "text": "火口：南岳山頂火口\n噴煙量：中量",
+ "plume": null,
+ "eruption": {
+  "time": "2026-11-23T09:54:00+09:00",
+  "craterName": "南岳山頂火口"
+ },
+ "ashfall": null
+}

@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  📌 フィクスチャ: 推定噴煙流向報 VFVO60 (実電文)
+  2026-11-30 14:39 発表、桜島 (火山コード 506)。同日 14:26 の
+  噴火 (南岳山頂火口) に対する気象庁本庁発表で、本番ハブが
+  「その他」分類・見出し/本文ともに空で取り込んだ実電文と同一
+  内容 (気象庁防災情報XMLの長期フィードのアーカイブ
+  20261130053952_0_VFVO60_010000.xml から取得)。
+  本文は設計上散文を持たず (Headline の Text も Body の Text も
+  空要素)、中身は VolcanoInfo の噴火時刻・火口名と
+  VolcanoObservation/ColorPlume の噴煙の流向・噴煙高度という
+  構造化要素にある。EventID は同じ噴火の観測報 (VFVO52) と
+  同一 (20261130143900_506)。
+-->
+<Report xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/" xmlns="http://xml.kishou.go.jp/jmaxml1/">
+	<Control>
+		<Title>推定噴煙流向報</Title>
+		<DateTime>2026-11-30T05:39:00Z</DateTime>
+		<Status>通常</Status>
+		<EditorialOffice>気象庁本庁</EditorialOffice>
+		<PublishingOffice>気象庁</PublishingOffice>
+	</Control>
+	<Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+		<Title>桜島　推定噴煙流向報</Title>
+		<ReportDateTime>2026-11-30T14:39:00+09:00</ReportDateTime>
+		<TargetDateTime>2026-11-30T14:26:00+09:00</TargetDateTime>
+		<EventID>20261130143900_506</EventID>
+		<InfoType>発表</InfoType>
+		<Serial>1</Serial>
+		<InfoKind>推定噴煙流向報</InfoKind>
+		<InfoKindVersion>1.0_0</InfoKindVersion>
+		<Headline>
+			<Text/>
+			<Information type="推定噴煙流向報">
+				<Item>
+					<Kind>
+						<Name>噴火</Name>
+						<Code>52</Code>
+					</Kind>
+					<Areas codeType="火山名">
+						<Area>
+							<Name>桜島</Name>
+							<Code>506</Code>
+						</Area>
+					</Areas>
+				</Item>
+			</Information>
+		</Headline>
+	</Head>
+	<Body xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/" xmlns="http://xml.kishou.go.jp/jmaxml1/body/volcanology1/">
+		<VolcanoInfo type="推定噴煙流向報">
+			<Item>
+				<EventTime>
+					<EventDateTime significant="yyyy-mm-ddThh:mm">2026-11-30T14:26:00+09:00</EventDateTime>
+					<EventDateTimeUTC significant="yyyy-mm-ddThh:mm">2026-11-30T05:26:00Z</EventDateTimeUTC>
+				</EventTime>
+				<Kind>
+					<Name>噴火</Name>
+					<Code>52</Code>
+				</Kind>
+				<Areas codeType="火山名">
+					<Area>
+						<Name>桜島</Name>
+						<Code>506</Code>
+						<Coordinate description="北緯３１度３５．５５分　東経１３０度３９．４０分　標高１１１７ｍ">+3135.55+13039.40+1117/</Coordinate>
+						<CraterName>南岳山頂火口</CraterName>
+						<CraterCoordinate description="北緯３１度３４．６３分　東経１３０度３９．５３分　標高１０６０ｍ">+3134.63+13039.53+1060/</CraterCoordinate>
+					</Area>
+				</Areas>
+			</Item>
+		</VolcanoInfo>
+		<VolcanoObservation>
+			<ColorPlume>
+				<jmx_eb:PlumeHeightAboveCrater description="火口上1100m" type="火口上噴煙高度" unit="m">1100</jmx_eb:PlumeHeightAboveCrater>
+				<jmx_eb:PlumeHeightAboveSeaLevel description="海抜7100FT" type="海抜噴煙高度" unit="FT">7100</jmx_eb:PlumeHeightAboveSeaLevel>
+				<jmx_eb:PlumeDirection description="東" type="噴煙の流向" unit="漢字">東</jmx_eb:PlumeDirection>
+			</ColorPlume>
+			<WindAboveCrater>
+				<jmx_eb:DateTime significant="yyyy-mm-ddThh:mm">2026-11-30T14:00:00+09:00</jmx_eb:DateTime>
+				<WindAboveCraterElements description="SFC 230/12">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜0FT" type="海抜高度" unit="FT">0</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="230" type="風向" unit="度（真方位）">230</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１２ノット" type="風速" unit="ノット">12</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL010 220/12">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜1000FT" type="海抜高度" unit="FT">1000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="220" type="風向" unit="度（真方位）">220</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１２ノット" type="風速" unit="ノット">12</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL020 220/12">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜2000FT" type="海抜高度" unit="FT">2000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="220" type="風向" unit="度（真方位）">220</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１２ノット" type="風速" unit="ノット">12</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL030 220/13">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜3000FT" type="海抜高度" unit="FT">3000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="220" type="風向" unit="度（真方位）">220</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１３ノット" type="風速" unit="ノット">13</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL040 240/12">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜4000FT" type="海抜高度" unit="FT">4000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="240" type="風向" unit="度（真方位）">240</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１２ノット" type="風速" unit="ノット">12</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL050 260/14" heightProperty="代表高度">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜5000FT" type="海抜高度" unit="FT">5000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１４ノット" type="風速" unit="ノット">14</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL060 260/16">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜6000FT" type="海抜高度" unit="FT">6000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１６ノット" type="風速" unit="ノット">16</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL070 270/18">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜7000FT" type="海抜高度" unit="FT">7000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="270" type="風向" unit="度（真方位）">270</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１８ノット" type="風速" unit="ノット">18</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL080 260/20">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜8000FT" type="海抜高度" unit="FT">8000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="２０ノット" type="風速" unit="ノット">20</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL090 270/22">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜9000FT" type="海抜高度" unit="FT">9000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="270" type="風向" unit="度（真方位）">270</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="２２ノット" type="風速" unit="ノット">22</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL100 270/24" heightProperty="代表高度">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜10000FT" type="海抜高度" unit="FT">10000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="270" type="風向" unit="度（真方位）">270</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="２４ノット" type="風速" unit="ノット">24</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL110 270/25">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜11000FT" type="海抜高度" unit="FT">11000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="270" type="風向" unit="度（真方位）">270</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="２５ノット" type="風速" unit="ノット">25</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL120 270/25">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜12000FT" type="海抜高度" unit="FT">12000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="270" type="風向" unit="度（真方位）">270</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="２５ノット" type="風速" unit="ノット">25</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL130 270/25">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜13000FT" type="海抜高度" unit="FT">13000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="270" type="風向" unit="度（真方位）">270</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="２５ノット" type="風速" unit="ノット">25</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL140 270/25">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜14000FT" type="海抜高度" unit="FT">14000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="270" type="風向" unit="度（真方位）">270</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="２５ノット" type="風速" unit="ノット">25</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL150 270/26">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜15000FT" type="海抜高度" unit="FT">15000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="270" type="風向" unit="度（真方位）">270</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="２６ノット" type="風速" unit="ノット">26</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL160 260/29">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜16000FT" type="海抜高度" unit="FT">16000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="２９ノット" type="風速" unit="ノット">29</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL170 260/33">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜17000FT" type="海抜高度" unit="FT">17000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="３３ノット" type="風速" unit="ノット">33</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL180 260/38" heightProperty="代表高度">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜18000FT" type="海抜高度" unit="FT">18000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="３８ノット" type="風速" unit="ノット">38</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL190 260/43">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜19000FT" type="海抜高度" unit="FT">19000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="４３ノット" type="風速" unit="ノット">43</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL200 260/46">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜20000FT" type="海抜高度" unit="FT">20000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="４６ノット" type="風速" unit="ノット">46</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL210 260/48">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜21000FT" type="海抜高度" unit="FT">21000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="４８ノット" type="風速" unit="ノット">48</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL220 260/50">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜22000FT" type="海抜高度" unit="FT">22000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="５０ノット" type="風速" unit="ノット">50</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL230 260/53">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜23000FT" type="海抜高度" unit="FT">23000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="５３ノット" type="風速" unit="ノット">53</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL240 260/57">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜24000FT" type="海抜高度" unit="FT">24000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="５７ノット" type="風速" unit="ノット">57</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL250 260/62">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜25000FT" type="海抜高度" unit="FT">25000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="６２ノット" type="風速" unit="ノット">62</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL260 260/67">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜26000FT" type="海抜高度" unit="FT">26000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="６７ノット" type="風速" unit="ノット">67</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL270 260/73">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜27000FT" type="海抜高度" unit="FT">27000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="７３ノット" type="風速" unit="ノット">73</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL280 260/80">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜28000FT" type="海抜高度" unit="FT">28000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="８０ノット" type="風速" unit="ノット">80</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL290 260/90">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜29000FT" type="海抜高度" unit="FT">29000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="９０ノット" type="風速" unit="ノット">90</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL300 260/98">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜30000FT" type="海抜高度" unit="FT">30000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="９８ノット" type="風速" unit="ノット">98</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL310 260/107">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜31000FT" type="海抜高度" unit="FT">31000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１０７ノット" type="風速" unit="ノット">107</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL320 250/115">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜32000FT" type="海抜高度" unit="FT">32000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="250" type="風向" unit="度（真方位）">250</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１１５ノット" type="風速" unit="ノット">115</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL330 250/122">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜33000FT" type="海抜高度" unit="FT">33000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="250" type="風向" unit="度（真方位）">250</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１２２ノット" type="風速" unit="ノット">122</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL340 250/127">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜34000FT" type="海抜高度" unit="FT">34000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="250" type="風向" unit="度（真方位）">250</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１２７ノット" type="風速" unit="ノット">127</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL350 250/129">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜35000FT" type="海抜高度" unit="FT">35000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="250" type="風向" unit="度（真方位）">250</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１２９ノット" type="風速" unit="ノット">129</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL360 250/131">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜36000FT" type="海抜高度" unit="FT">36000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="250" type="風向" unit="度（真方位）">250</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１３１ノット" type="風速" unit="ノット">131</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL370 250/131">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜37000FT" type="海抜高度" unit="FT">37000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="250" type="風向" unit="度（真方位）">250</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１３１ノット" type="風速" unit="ノット">131</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL380 250/132">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜38000FT" type="海抜高度" unit="FT">38000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="250" type="風向" unit="度（真方位）">250</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１３２ノット" type="風速" unit="ノット">132</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL390 260/133">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜39000FT" type="海抜高度" unit="FT">39000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１３３ノット" type="風速" unit="ノット">133</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL400 260/134">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜40000FT" type="海抜高度" unit="FT">40000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１３４ノット" type="風速" unit="ノット">134</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL410 260/135">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜41000FT" type="海抜高度" unit="FT">41000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１３５ノット" type="風速" unit="ノット">135</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL420 260/135">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜42000FT" type="海抜高度" unit="FT">42000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１３５ノット" type="風速" unit="ノット">135</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL430 260/133">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜43000FT" type="海抜高度" unit="FT">43000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１３３ノット" type="風速" unit="ノット">133</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL440 260/129">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜44000FT" type="海抜高度" unit="FT">44000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１２９ノット" type="風速" unit="ノット">129</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+				<WindAboveCraterElements description="FL450 260/125">
+					<jmx_eb:WindHeightAboveSeaLevel description="海抜45000FT" type="海抜高度" unit="FT">45000</jmx_eb:WindHeightAboveSeaLevel>
+					<jmx_eb:WindDegree description="260" type="風向" unit="度（真方位）">260</jmx_eb:WindDegree>
+					<jmx_eb:WindSpeed description="１２５ノット" type="風速" unit="ノット">125</jmx_eb:WindSpeed>
+				</WindAboveCraterElements>
+			</WindAboveCrater>
+			<OtherObservation/>
+		</VolcanoObservation>
+		<Text/>
+	</Body>
+</Report>

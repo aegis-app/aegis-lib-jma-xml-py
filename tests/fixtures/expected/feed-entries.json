@@ -1,0 +1,44 @@
+[
+ {
+  "id": "https://www.data.jma.go.jp/developer/xml/data/20261122142857_0_VXWW50_150000.xml",
+  "title": "土砂災害警戒情報",
+  "url": "https://www.data.jma.go.jp/developer/xml/data/20261122142857_0_VXWW50_150000.xml",
+  "code": "VXWW50",
+  "updated": "2026-11-22T14:28:55Z"
+ },
+ {
+  "id": "https://www.data.jma.go.jp/developer/xml/data/20261124090308_0_VPHW50_130000.xml",
+  "title": "竜巻注意情報",
+  "url": "https://www.data.jma.go.jp/developer/xml/data/20261124090308_0_VPHW50_130000.xml",
+  "code": "VPHW50",
+  "updated": "2026-11-24T09:03:00Z"
+ },
+ {
+  "id": "https://www.data.jma.go.jp/developer/xml/data/20261124090309_0_VPHW51_130000.xml",
+  "title": "竜巻注意情報（目撃情報付き）",
+  "url": "https://www.data.jma.go.jp/developer/xml/data/20261124090309_0_VPHW51_130000.xml",
+  "code": "VPHW51",
+  "updated": "2026-11-24T09:03:00Z"
+ },
+ {
+  "id": "https://www.data.jma.go.jp/developer/xml/data/20261126020045_0_VFVO53_010000.xml",
+  "title": "降灰予報（定時）",
+  "url": "https://www.data.jma.go.jp/developer/xml/data/20261126020045_0_VFVO53_010000.xml",
+  "code": "VFVO53",
+  "updated": "2026-11-26T02:00:00Z"
+ },
+ {
+  "id": "https://www.data.jma.go.jp/developer/xml/data/20261126015821_0_VPFJ50_473000.xml",
+  "title": "府県気象情報",
+  "url": "https://www.data.jma.go.jp/developer/xml/data/20261126015821_0_VPFJ50_473000.xml",
+  "code": "VPFJ50",
+  "updated": "2026-11-26T01:58:20Z"
+ },
+ {
+  "id": "https://www.data.jma.go.jp/developer/xml/data/20261126020235_0_VPWW53_015000.xml",
+  "title": "気象特別警報・警報・注意報",
+  "url": "https://www.data.jma.go.jp/developer/xml/data/20261126020235_0_VPWW53_015000.xml",
+  "code": "VPWW53",
+  "updated": "2026-11-26T02:02:34Z"
+ }
+]

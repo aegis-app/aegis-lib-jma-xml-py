@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  🧪 フィクスチャ: 南海トラフ地震臨時情報 VYSE50 (地震火山フィード想定)
+  ⚠️ 合成電文 (実電文ではない): 府県気象情報 VPFJ50 のフィクスチャ
+  (jma-xml-vpfj50-weather.xml) の Control / Head / Body 構成を土台に、
+  南海トラフ地震臨時情報の定型 (標題にキーワード「巨大地震注意」を
+  含む平文電文) として作成した。
+-->
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx_add="http://xml.kishou.go.jp/jmaxml1/addition1/">
+<Control>
+<Title>南海トラフ地震臨時情報</Title>
+<DateTime>2026-11-26T07:30:00Z</DateTime>
+<Status>通常</Status>
+<EditorialOffice>気象庁本庁</EditorialOffice>
+<PublishingOffice>気象庁</PublishingOffice>
+</Control>
+<Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+<Title>南海トラフ地震臨時情報（巨大地震注意）</Title>
+<ReportDateTime>2026-11-26T16:30:00+09:00</ReportDateTime>
+<TargetDateTime>2026-11-26T16:30:00+09:00</TargetDateTime>
+<EventID>20261126160000</EventID>
+<InfoType>発表</InfoType>
+<Serial>1</Serial>
+<InfoKind>南海トラフ地震臨時情報</InfoKind>
+<InfoKindVersion>1.0_0</InfoKindVersion>
+<Headline>
+<Text>南海トラフ地震臨時情報（巨大地震注意）を発表しました。政府や自治体などからの呼びかけに応じた防災対応をとってください。</Text>
+</Headline>
+</Head>
+<Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/seismology1/">
+<Comment>
+<Text type="本文">［情報の内容］
+本日（２６日）１６時００分に、日向灘を震源とするマグニチュード７．１の地震が発生しました。この地震は、南海トラフ地震の想定震源域内で発生したモーメントマグニチュード７．０以上の地震に該当することから、南海トラフ地震臨時情報（巨大地震注意）を発表しました。
+
+［防災対応］
+政府や自治体などからの呼びかけに応じた防災対応をとってください。今後発表する情報に留意してください。</Text>
+</Comment>
+</Body>
+</Report>
