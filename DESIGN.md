@@ -50,7 +50,10 @@ v0.2.0 で追加した4種別 — 海上警報 `marine-warning` / 海上予報
   同一の camelCase 辞書を返す。Node 版の
   `Omit<A2sEventBase, "kind">` に相当する事情 (core の
   EventKind 共用体に新種別が無い) は Python 版では元々
-  `kind: str` のため追加の対処は不要
+  `kind: str` のため追加の対処は不要だった。core v0.2.0 で
+  新種別が共用体へ昇格し、Node 版は v0.2.1 で差し替えを
+  解消済み (本パッケージも v0.2.1 で core 依存を >=0.2.0
+  へ更新)
 - 契約テスト (`tests/test_contract.py`) が、Node 版変換器の
   出力 JSON (`tests/fixtures/expected/`、Node 版リポジトリの
   `gen-expected.mjs` で生成) と `to_dict()` の完全一致を

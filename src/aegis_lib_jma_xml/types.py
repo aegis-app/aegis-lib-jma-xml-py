@@ -583,10 +583,11 @@ class WeatherInfoEvent(WeatherInfoDraft, _EnvelopeFields):
 # ------------------------------------------
 # 🚢 海上警報 (VPZU54 / VPZU53 / VPCU51)
 # ------------------------------------------
-# 📌 v0.2.0 で追加した4種別は aegis-lib-core の EventKind 共用体
-# にまだ無いため、Node 版では封筒を Omit<A2sEventBase, "kind">
-# で差し替えている。Python 版の Event クラスは従来どおり
-# Draft + _EnvelopeFields の形で揃える
+# 📌 v0.2.0 で追加した4種別は当初 aegis-lib-core の EventKind
+# 共用体に無く、Node 版では封筒を Omit<A2sEventBase, "kind">
+# で差し替えていた。core v0.2.0 で共用体へ昇格し、Node 版は
+# v0.2.1 で差し替えを解消済み。Python 版の Event クラスは
+# 従来どおり Draft + _EnvelopeFields の形で揃える
 @dataclass
 class MarineWarningEntry:
     """海上警報の種別1件 (種別 × 対象海域)。"""

@@ -189,4 +189,4 @@ __all__ = [
     "weather_info_category",
 ]
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
