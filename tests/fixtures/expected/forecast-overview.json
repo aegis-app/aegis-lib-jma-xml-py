@@ -1,6 +1,6 @@
 {
   "kind": "forecast",
-  "key": "forecast:VPFG50:網走地方気象台:2026-12-03T10:45:00+09:00",
+  "key": "forecast:VPFG50:網走地方気象台:2026-12-03T10:45:00+09:00:天気概況",
   "category": "overview",
   "office": "網走地方気象台",
   "title": "天気概況",

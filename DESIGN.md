@@ -28,6 +28,13 @@ v0.2.0 で追加した4種別 — 海上警報 `marine-warning` / 海上予報
 - VPFD61 (早期注意情報・明後日まで) を outlook に含める
 - イベントキーは `<kind>:<code>:<office>:<reportDatetime>`。
   VPFD60 / VPFD61 の同官署・同時刻の並行発表でも衝突しない
+- **v0.2.2 でキーへ内容由来の識別子を追加** (Node 版 §3.12):
+  「官署 + 発表日時」だけのキー (weather-info / tornado /
+  record-rain / linear-rain / quake-advisory と、海上・予報系
+  4種別) は同官署・同時刻の別電文と衝突するため、末尾へ
+  標題+区域 (quake-advisory は電文コード) を追加した。
+  tornado は Head 標題を使うため VPHW50 / VPHW51 の統合は
+  維持される
 - 発表官署は編集官署 (EditorialOffice) を正とする (VPCU51 の
   PublishingOffice は管区気象台)
 - 見出し: marine-warning は警報項目から決定的に生成、他の
@@ -58,4 +65,5 @@ v0.2.0 で追加した4種別 — 海上警報 `marine-warning` / 海上予報
   出力 JSON (`tests/fixtures/expected/`、Node 版リポジトリの
   `gen-expected.mjs` で生成) と `to_dict()` の完全一致を
   新15件についても固定する
-- テスト数: Python 72件 (従来57件 + 新規15件)。Node 版は61件
+- テスト数: Python 80件 (v0.2.2 でキー衝突の回帰テスト8件を
+  追加)。Node 版は69件

@@ -59,6 +59,30 @@ from .types import (
 )
 
 # ------------------------------------------
+# 🔑 イベントキーの識別子セグメント (判断記録 3.12、Node 版と共通)
+# ------------------------------------------
+def key_segment(text: str) -> str:
+    """標題・区域名の ASCII コロンを全角へ寄せる (Node 版 keySegment)。"""
+    return text.replace(":", "：")
+
+
+def key_discriminator(title: str, areas: list[str]) -> str:
+    """識別子セグメント列: 標題 → 区域 (文書順) を ":" で連結する。"""
+    parts: list[str] = []
+    if title:
+        parts.append(key_segment(title))
+    if areas:
+        parts.append("、".join(key_segment(a) for a in areas))
+    return ":".join(parts)
+
+
+def append_discriminator(key: str, title: str, areas: list[str]) -> str:
+    """キーへ識別子を末尾追加する (識別子が空ならキーは不変)。"""
+    disc = key_discriminator(title, areas)
+    return f"{key}:{disc}" if disc else key
+
+
+# ------------------------------------------
 # 📰 Atom フィードの解析と電文の分類
 # ------------------------------------------
 _DATA_CODE_RE = re.compile(r"_(V[A-Z]{3}[0-9]{2})_")
@@ -417,7 +441,11 @@ def parse_tornado_telegram(xml: str, code: str) -> TornadoDraft | None:
     if not office:
         return None
     return TornadoDraft(
-        key=f"tornado:{office}:{t.report_date_time}",
+        # 📌 識別子は Head 標題 + 対象区域 (判断記録 3.12)。Head
+        # 標題は VPHW50 / VPHW51 で同一のため従来どおり統合される
+        key=append_discriminator(
+            f"tornado:{office}:{t.report_date_time}", t.head_title, _headline_areas(t)
+        ),
         office=office,
         areas=_headline_areas(t),
         report_datetime=t.report_date_time,
@@ -459,7 +487,10 @@ def parse_record_rain_telegram(xml: str) -> RecordRainDraft | None:
             "analysis" if (station.endswith("付近") or m.group(2)) else "observed"
         )
     return RecordRainDraft(
-        key=f"record-rain:{office}:{t.report_date_time}",
+        # 📌 識別子は Head 標題 + 対象区域 (判断記録 3.12)
+        key=append_discriminator(
+            f"record-rain:{office}:{t.report_date_time}", t.head_title, _headline_areas(t)
+        ),
         office=office,
         areas=_headline_areas(t),
         station=station,
@@ -487,7 +518,10 @@ def parse_linear_rain_telegram(xml: str) -> LinearRainDraft | None:
     if not office:
         return None
     return LinearRainDraft(
-        key=f"linear-rain:{office}:{t.report_date_time}",
+        # 📌 識別子は Head 標題 + 対象区域 (判断記録 3.12)
+        key=append_discriminator(
+            f"linear-rain:{office}:{t.report_date_time}", t.head_title, _headline_areas(t)
+        ),
         office=office,
         title=t.head_title,
         areas=_headline_areas(t),
@@ -532,7 +566,10 @@ def parse_weather_info_telegram(xml: str) -> WeatherInfoDraft | None:
     if not office:
         return None
     return WeatherInfoDraft(
-        key=f"weather-info:{office}:{t.report_date_time}",
+        # 📌 識別子は Head 標題 + 対象区域 (判断記録 3.12)
+        key=append_discriminator(
+            f"weather-info:{office}:{t.report_date_time}", t.head_title, _headline_areas(t)
+        ),
         office=office,
         title=t.head_title,
         category=weather_info_category(t.head_title),  # type: ignore[arg-type]
@@ -581,7 +618,9 @@ def parse_quake_advisory_telegram(xml: str, code: str) -> QuakeAdvisoryDraft | N
             None,
         )
     return QuakeAdvisoryDraft(
-        key=f"quake-advisory:{office}:{t.report_date_time}",
+        # 📌 識別子は電文コード (判断記録 3.12)。category では
+        # VYSE51 と VYSE52 が区別できないためコード自体を使う
+        key=f"quake-advisory:{office}:{t.report_date_time}:{code}",
         category=category,
         keyword=keyword,
         office=office,
@@ -973,7 +1012,10 @@ def parse_marine_warning_telegram(xml: str, code: str) -> MarineWarningDraft | N
             if a not in areas:
                 areas.append(a)
     return MarineWarningDraft(
-        key=f"marine-warning:{code}:{office}:{t.report_date_time}",
+        # 📌 識別子は Head 標題 + 警報対象海域 (判断記録 3.12)
+        key=append_discriminator(
+            f"marine-warning:{code}:{office}:{t.report_date_time}", t.head_title, areas
+        ),
         category=category,
         office=office,
         title=t.head_title,
@@ -1034,11 +1076,15 @@ def parse_marine_forecast_telegram(xml: str, code: str) -> MarineForecastDraft |
                         areas=[area_name] if area_name else [],
                     )
                 )
+    areas = body_area_names(t.body)
     return MarineForecastDraft(
-        key=f"marine-forecast:{code}:{office}:{t.report_date_time}",
+        # 📌 識別子は Head 標題 + 予報海域 (判断記録 3.12)
+        key=append_discriminator(
+            f"marine-forecast:{code}:{office}:{t.report_date_time}", t.head_title, areas
+        ),
         office=office,
         title=t.head_title,
-        areas=body_area_names(t.body),
+        areas=areas,
         warnings=warnings,
         report_datetime=t.report_date_time,
         time=t.report_date_time,
@@ -1068,12 +1114,16 @@ def parse_forecast_telegram(xml: str, code: str) -> ForecastDraft | None:
     office = t.editorial_office or t.publishing_office
     if not office:
         return None
+    areas = body_area_names(t.body)
     return ForecastDraft(
-        key=f"forecast:{code}:{office}:{t.report_date_time}",
+        # 📌 識別子は Head 標題 + 対象区域 (判断記録 3.12)
+        key=append_discriminator(
+            f"forecast:{code}:{office}:{t.report_date_time}", t.head_title, areas
+        ),
         category=category,
         office=office,
         title=t.head_title,
-        areas=body_area_names(t.body),
+        areas=areas,
         report_datetime=t.report_date_time,
         time=t.report_date_time,
         target_date_time=t.target_date_time,
@@ -1111,12 +1161,16 @@ def parse_outlook_telegram(xml: str, code: str) -> OutlookDraft | None:
     office = t.editorial_office or t.publishing_office
     if not office:
         return None
+    areas = body_area_names(t.body)
     return OutlookDraft(
-        key=f"outlook:{code}:{office}:{t.report_date_time}",
+        # 📌 識別子は Head 標題 + 対象区域 (判断記録 3.12)
+        key=append_discriminator(
+            f"outlook:{code}:{office}:{t.report_date_time}", t.head_title, areas
+        ),
         category=category,
         office=office,
         title=t.head_title,
-        areas=body_area_names(t.body),
+        areas=areas,
         report_datetime=t.report_date_time,
         time=t.report_date_time,
         target_date_time=t.target_date_time,

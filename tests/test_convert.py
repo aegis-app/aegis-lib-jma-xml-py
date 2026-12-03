@@ -15,6 +15,8 @@ from aegis_lib_jma_xml import (
     extract_office_code,
     flood_severity,
     forecast_category_of,
+    key_discriminator,
+    key_segment,
     marine_warning_category_of,
     marine_warning_headline,
     outlook_category_of,
@@ -161,7 +163,7 @@ class TornadoTest(unittest.TestCase):
         self.assertIsNotNone(d50)
         self.assertIsNotNone(d51)
         assert d50 is not None and d51 is not None
-        self.assertEqual(d50.key, "tornado:気象庁本庁:2026-11-24T18:03:00+09:00")
+        self.assertEqual(d50.key, "tornado:気象庁本庁:2026-11-24T18:03:00+09:00:東京都気象防災速報（竜巻注意）:伊豆諸島南部")
         self.assertEqual(d51.key, d50.key)
         self.assertFalse(d50.witnessed)
         self.assertTrue(d51.witnessed)
@@ -174,7 +176,7 @@ class RecordRainTest(unittest.TestCase):
         d = parse_record_rain_telegram(fixture("jma-xml-vpoa50-record-rain.xml"))
         self.assertIsNotNone(d)
         assert d is not None
-        self.assertEqual(d.key, "record-rain:金沢地方気象台:2018-10-19T10:00:00+09:00")
+        self.assertEqual(d.key, "record-rain:金沢地方気象台:2018-10-19T10:00:00+09:00:石川県記録的短時間大雨情報:能登")
         self.assertEqual(d.areas, ["能登"])
         self.assertEqual(d.station, "珠洲市付近")
         self.assertEqual(d.rainfall_mm, 100)
@@ -187,7 +189,7 @@ class LinearRainTest(unittest.TestCase):
         d = parse_linear_rain_telegram(fixture("jma-xml-vpfj50-linear-rain.xml"))
         self.assertIsNotNone(d)
         assert d is not None
-        self.assertEqual(d.key, "linear-rain:福岡管区気象台:2026-07-10T11:35:00+09:00")
+        self.assertEqual(d.key, "linear-rain:福岡管区気象台:2026-07-10T11:35:00+09:00:顕著な大雨に関する福岡県気象情報")
         self.assertEqual(d.title, "顕著な大雨に関する福岡県気象情報")
         self.assertIn("線状降水帯", d.text)
         self.assertIsNone(parse_linear_rain_telegram(fixture("jma-xml-vpfj50-weather.xml")))
@@ -199,7 +201,7 @@ class WeatherInfoTest(unittest.TestCase):
         self.assertIsNotNone(rain)
         assert rain is not None
         self.assertEqual(rain.kind, "weather-info")
-        self.assertEqual(rain.key, "weather-info:福岡管区気象台:2026-07-10T11:35:00+09:00")
+        self.assertEqual(rain.key, "weather-info:福岡管区気象台:2026-07-10T11:35:00+09:00:大雨に関する福岡県気象情報")
         self.assertEqual(rain.category, "大雨")
         self.assertEqual(rain.title, "大雨に関する福岡県気象情報")
         self.assertIn("土砂災害", rain.text)
@@ -233,7 +235,7 @@ class QuakeAdvisoryTest(unittest.TestCase):
         self.assertIsNotNone(d)
         assert d is not None
         self.assertEqual(d.kind, "quake-advisory")
-        self.assertEqual(d.key, "quake-advisory:気象庁:2026-11-26T16:30:00+09:00")
+        self.assertEqual(d.key, "quake-advisory:気象庁:2026-11-26T16:30:00+09:00:VYSE50")
         self.assertEqual(d.category, "nankai-temporary")
         self.assertEqual(d.keyword, "巨大地震注意")
         self.assertEqual(d.office, "気象庁")
@@ -527,7 +529,7 @@ class MarineWarningTest(unittest.TestCase):
         self.assertEqual(d.kind, "marine-warning")
         self.assertEqual(d.category, "general")
         # 🏢 編集官署 (気象庁本庁) がキーと office の正
-        self.assertEqual(d.key, "marine-warning:VPZU54:気象庁本庁:2026-12-03T05:25:00+09:00")
+        self.assertEqual(d.key, "marine-warning:VPZU54:気象庁本庁:2026-12-03T05:25:00+09:00:全般海上警報:低気圧、日本海、黄海、東シナ海、緯度経度領域、オホーツク海、カムチャツカの東")
         self.assertEqual(d.office, "気象庁本庁")
         self.assertEqual(d.title, "全般海上警報")
         self.assertEqual(len(d.warnings), 6)
@@ -561,7 +563,7 @@ class MarineWarningTest(unittest.TestCase):
         # 🏢 PublishingOffice は福岡管区気象台だが、実発表官署である
         # 編集官署 (長崎地方気象台) を正とする
         self.assertEqual(d.office, "長崎地方気象台")
-        self.assertEqual(d.key, "marine-warning:VPCU51:長崎地方気象台:2026-12-03T05:35:00+09:00")
+        self.assertEqual(d.key, "marine-warning:VPCU51:長崎地方気象台:2026-12-03T05:35:00+09:00:長崎海上気象:長崎西海上、済州島西海上")
         self.assertEqual(
             [(w.name, w.areas) for w in d.warnings],
             [
@@ -615,7 +617,7 @@ class MarineForecastTest(unittest.TestCase):
         self.assertIsNotNone(d)
         assert d is not None
         self.assertEqual(d.kind, "marine-forecast")
-        self.assertEqual(d.key, "marine-forecast:VPCY51:長崎地方気象台:2026-12-03T07:00:00+09:00")
+        self.assertEqual(d.key, "marine-forecast:VPCY51:長崎地方気象台:2026-12-03T07:00:00+09:00:長崎海上気象:済州島西海上、長崎西海上、女島南西海上、九州西方海上")
         self.assertEqual(d.office, "長崎地方気象台")
         self.assertEqual(d.areas, ["済州島西海上", "長崎西海上", "女島南西海上", "九州西方海上"])
         # ⚠️ Body/Warning の有効な警報だけが入る (「海上警報なし」の
@@ -640,7 +642,7 @@ class ForecastTest(unittest.TestCase):
         assert d is not None
         self.assertEqual(d.kind, "forecast")
         self.assertEqual(d.category, "daily")
-        self.assertEqual(d.key, "forecast:VPFD51:室蘭地方気象台:2026-12-03T11:00:00+09:00")
+        self.assertEqual(d.key, "forecast:VPFD51:室蘭地方気象台:2026-12-03T11:00:00+09:00:胆振・日高地方府県天気予報:胆振地方、日高地方")
         self.assertEqual(d.areas, ["胆振地方", "日高地方"])
         self.assertEqual(d.target_date_time, "2026-12-03T11:00:00+09:00")
         self.assertEqual(d.headline, "胆振・日高地方府県天気予報")
@@ -659,7 +661,7 @@ class ForecastTest(unittest.TestCase):
         self.assertIsNotNone(d)
         assert d is not None
         self.assertEqual(d.category, "weekly")
-        self.assertEqual(d.key, "forecast:VPFW50:名古屋地方気象台:2026-12-03T11:00:00+09:00")
+        self.assertEqual(d.key, "forecast:VPFW50:名古屋地方気象台:2026-12-03T11:00:00+09:00:愛知県府県週間天気予報:愛知県")
         self.assertEqual(d.areas, ["愛知県"])
         self.assertEqual(d.target_date_time, "2026-12-04T00:00:00+09:00")
         self.assertEqual(forecast_category_of("VPFD51"), "daily")
@@ -681,8 +683,8 @@ class OutlookTest(unittest.TestCase):
         self.assertEqual(d61.category, "possibility")
         # 📌 同官署・同時刻の並行発表でもキーが衝突しない (キーに
         # 電文コードを含む理由)
-        self.assertEqual(d60.key, "outlook:VPFD60:室蘭地方気象台:2026-12-03T11:00:00+09:00")
-        self.assertEqual(d61.key, "outlook:VPFD61:室蘭地方気象台:2026-12-03T11:00:00+09:00")
+        self.assertEqual(d60.key, "outlook:VPFD60:室蘭地方気象台:2026-12-03T11:00:00+09:00:胆振・日高地方警報級の可能性（明日まで）:胆振地方、日高地方")
+        self.assertEqual(d61.key, "outlook:VPFD61:室蘭地方気象台:2026-12-03T11:00:00+09:00:胆振・日高地方早期注意情報（明後日まで）:胆振地方、日高地方")
         self.assertNotEqual(d60.key, d61.key)
         self.assertEqual(d60.areas, ["胆振地方", "日高地方"])
         self.assertIn("胆振地方では、４日までの期間内に", d60.text)
@@ -703,7 +705,7 @@ class OutlookTest(unittest.TestCase):
         self.assertIsNotNone(d)
         assert d is not None
         self.assertEqual(d.category, "early-weather")
-        self.assertEqual(d.key, "outlook:VPAW51:鹿児島地方気象台:2026-11-30T14:30:00+09:00")
+        self.assertEqual(d.key, "outlook:VPAW51:鹿児島地方気象台:2026-11-30T14:30:00+09:00:高温に関する早期天候情報（九州南部・奄美地方）:九州南部・奄美地方")
         self.assertEqual(d.areas, ["九州南部・奄美地方"])
         self.assertEqual(d.valid_until, "2026-12-05T14:30:00+09:00")
         self.assertIn("５日平均地域気温平年差", d.text)
@@ -754,6 +756,99 @@ class OutlookTest(unittest.TestCase):
         self.assertIsNone(outlook_category_of("VPFD51"))
         self.assertIsNone(parse_outlook_telegram(fixture("jma-xml-vpzk50-outlook-seasonal.xml"), "VPFD51"))
         self.assertIsNone(parse_outlook_telegram("not xml", "VPZK50"))
+
+
+class KeyCollisionCountermeasureTest(unittest.TestCase):
+    """キー衝突対策 (判断記録 3.12、Node 版と同一の検証)。
+
+    変種フィクスチャは実フィクスチャの標題・区域だけを差し替えた
+    複製 (書式は実物と同一)。
+    """
+
+    def test_weather_info_同官署同時刻で標題が違えばキーが分かれる(self):
+        base = fixture("jma-xml-vpfj50-weather-heavy-rain.xml")
+        a = parse_weather_info_telegram(base)
+        b = parse_weather_info_telegram(
+            base.replace("大雨に関する福岡県気象情報", "大雨に関する佐賀県気象情報")
+        )
+        self.assertIsNotNone(a)
+        self.assertIsNotNone(b)
+        self.assertEqual(a.office, b.office)
+        self.assertEqual(a.report_datetime, b.report_datetime)
+        self.assertNotEqual(a.key, b.key)
+        # 📌 同一電文の再変換では同じキー (再配信・訂正の同一視)
+        self.assertEqual(parse_weather_info_telegram(base).key, a.key)
+
+    def test_tornado_head標題が違えばキーが分かれる(self):
+        base = fixture("jma-xml-vphw50-tornado.xml")
+        a = parse_tornado_telegram(base, "VPHW50")
+        b = parse_tornado_telegram(
+            base.replace("東京都気象防災速報（竜巻注意）", "神奈川県気象防災速報（竜巻注意）"),
+            "VPHW50",
+        )
+        self.assertIsNotNone(a)
+        self.assertIsNotNone(b)
+        self.assertEqual(a.report_datetime, b.report_datetime)
+        self.assertNotEqual(a.key, b.key)
+
+    def test_record_rain_標題が違えばキーが分かれる(self):
+        base = fixture("jma-xml-vpoa50-record-rain.xml")
+        a = parse_record_rain_telegram(base)
+        b = parse_record_rain_telegram(
+            base.replace("石川県記録的短時間大雨情報", "福井県記録的短時間大雨情報")
+        )
+        self.assertIsNotNone(a)
+        self.assertIsNotNone(b)
+        self.assertNotEqual(a.key, b.key)
+
+    def test_linear_rain_標題が違えばキーが分かれる(self):
+        base = fixture("jma-xml-vpfj50-linear-rain.xml")
+        a = parse_linear_rain_telegram(base)
+        b = parse_linear_rain_telegram(
+            base.replace("顕著な大雨に関する福岡県気象情報", "顕著な大雨に関する佐賀県気象情報")
+        )
+        self.assertIsNotNone(a)
+        self.assertIsNotNone(b)
+        self.assertNotEqual(a.key, b.key)
+
+    def test_quake_advisory_vyse51とvyse52はキーが分かれる(self):
+        xml = fixture("jma-xml-vyse50-quake-advisory.xml")
+        d51 = parse_quake_advisory_telegram(xml, "VYSE51")
+        d52 = parse_quake_advisory_telegram(xml, "VYSE52")
+        self.assertIsNotNone(d51)
+        self.assertIsNotNone(d52)
+        # 📌 category は両方とも nankai-commentary で区別できない
+        self.assertEqual(d51.category, "nankai-commentary")
+        self.assertEqual(d52.category, "nankai-commentary")
+        self.assertEqual(d51.report_datetime, d52.report_datetime)
+        self.assertNotEqual(d51.key, d52.key)
+
+    def test_marine_warning_海域が違えばキーが分かれる(self):
+        base = fixture("jma-xml-vpcu51-marine-warning-nagasaki.xml")
+        a = parse_marine_warning_telegram(base, "VPCU51")
+        b = parse_marine_warning_telegram(base.replace("長崎西海上", "対馬海上"), "VPCU51")
+        self.assertIsNotNone(a)
+        self.assertIsNotNone(b)
+        self.assertEqual(a.office, b.office)
+        self.assertEqual(a.report_datetime, b.report_datetime)
+        self.assertNotEqual(a.key, b.key)
+        self.assertEqual(parse_marine_warning_telegram(base, "VPCU51").key, a.key)
+
+    def test_forecast_標題が違えばキーが分かれる(self):
+        base = fixture("jma-xml-vpfd51-forecast.xml")
+        a = parse_forecast_telegram(base, "VPFD51")
+        b = parse_forecast_telegram(
+            base.replace("胆振・日高地方府県天気予報", "石狩・空知・後志地方府県天気予報"),
+            "VPFD51",
+        )
+        self.assertIsNotNone(a)
+        self.assertIsNotNone(b)
+        self.assertNotEqual(a.key, b.key)
+
+    def test_key_segment_asciiコロンは全角へ寄せる(self):
+        self.assertEqual(key_segment("速報:12時"), "速報：12時")
+        self.assertEqual(key_segment("大雨に関する気象情報"), "大雨に関する気象情報")
+        self.assertEqual(key_discriminator("", []), "")
 
 
 if __name__ == "__main__":

@@ -88,5 +88,5 @@ JSON 化する (Node 版リポジトリの `gen-expected.mjs` がその手順)�
 ## テスト
 
 ```sh
-python -m unittest discover -s tests   # 72件 (鏡像 + 契約)
+python -m unittest discover -s tests   # 80件 (鏡像 + 契約)
 ```

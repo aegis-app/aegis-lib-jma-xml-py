@@ -7,12 +7,15 @@ index.ts (types / telegram / tables / convert / source の全公開)
 """
 
 from .convert import (
+    append_discriminator,
     body_area_names,
     classify_data_code,
     extract_data_code,
     extract_office_code,
     flood_severity,
     forecast_category_of,
+    key_discriminator,
+    key_segment,
     marine_warning_category_of,
     marine_warning_headline,
     outlook_category_of,
@@ -156,6 +159,7 @@ __all__ = [
     "WeatherInfoCategory",
     "WeatherInfoDraft",
     "WeatherInfoEvent",
+    "append_discriminator",
     "body_area_names",
     "body_text_of",
     "classify_data_code",
@@ -163,6 +167,8 @@ __all__ = [
     "extract_office_code",
     "flood_severity",
     "forecast_category_of",
+    "key_discriminator",
+    "key_segment",
     "marine_warning_category_of",
     "marine_warning_headline",
     "outlook_category_of",
@@ -189,4 +195,4 @@ __all__ = [
     "weather_info_category",
 ]
 
-__version__ = "0.2.1"
+__version__ = "0.2.2"

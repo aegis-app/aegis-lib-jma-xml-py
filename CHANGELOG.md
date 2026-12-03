@@ -1,5 +1,15 @@
 # 変更履歴
 
+## 0.2.2 (2026-12-03)
+
+- イベントキーの衝突対策 (Node 版と同一の変更。判断記録は
+  Node 版 DESIGN.md §3.12): 対象種別 (weather-info / tornado /
+  record-rain / linear-rain / quake-advisory / marine-warning /
+  marine-forecast / forecast / outlook) のキー末尾へ、電文の
+  内容から決定的に決まる識別子を追加した (標題+対象区域。
+  quake-advisory は電文コード)。Node 版変換器の出力との
+  完全一致を契約テストで再固定した (expected を再生成)
+
 ## 0.2.1 (2026-12-03)
 
 - 依存する aegis-lib-core を >=0.2.0 へ更新 (Node 版と同一の
